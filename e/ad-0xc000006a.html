@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0xC000006A: User name is correct but the password is wrong</title>
+<meta name="description" content="The account exists and the name resolved. The password presented did not match. Every one of these counts toward the account lockout threshold.">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="0xC000006A: User name is correct but the password is wrong">
+<meta property="og:description" content="The account exists and the name resolved. The password presented did not match. Every one of these counts toward the account lockout threshold.">
+<meta property="og:type" content="article">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b6b5f'/%3E%3Cpath d='M19.5 7 12.5 25' stroke='white' stroke-width='3.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"0xC000006A: User name is correct but the password is wrong","about":"Windows / AD","dateModified":"2026-12-25","isPartOf":{"@type":"WebSite","name":"First Line"}}</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="mark">/</span>First Line<span class="dim">&nbsp;error lookup</span></a>
+    <span class="head-note">40 codes · checked 25 December 2026</span>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="crumbs"><a href="../index.html">&larr; All codes</a></nav>
+  <article class="sheet">
+    <header>
+      <div class="top"><span class="code">0xC000006A</span><span class="tag">Windows / AD</span><span class="tag">&middot; 3 checks</span></div>
+      <h1>User name is correct but the password is wrong</h1>
+    </header>
+    <section class="blk">
+      <h2 class="lbl">What it means</h2>
+      <p class="lede">The account exists and the name resolved. The password presented did not match. Every one of these counts toward the account lockout threshold.</p>
+    </section>
+    <section class="blk"><h2 class="lbl">Likely causes</h2><ul class="causes"><li>A typo at the keyboard</li><li>A service, scheduled task, mapped drive or mobile mail profile still holding the old password</li><li>A saved credential in Credential Manager</li><li>A disconnected RDP session reconnecting with a cached password</li></ul></section>
+    <section class="blk">
+      <h2 class="lbl">Check in this order</h2>
+      <ol class="steps">
+<li>
+    <p class="step-do">Read Workstation Name, Source Network Address and Caller Process Name from the 4625 events. That trio names the device and the process doing it.</p>
+    <div class="cmdwrap"><div class="cmdbar"><span>PowerShell</span></div><pre class="cmd"><code>Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4625} -MaxEvents 20 | Where-Object { $_.Message -like &quot;*0xC000006A*&quot; } | Format-List TimeCreated,Message</code></pre></div>
+    
+  </li>
+<li>
+    <p class="step-do">Check the Logon Type. 4 or 5 means a task or service, 3 means a network client, 10 means RDP.</p>
+    
+    <p class="why">The logon type decides where you go looking.</p>
+  </li>
+<li>
+    <p class="step-do">On the caller machine, check Credential Manager and any saved connections.</p>
+    <div class="cmdwrap"><div class="cmdbar"><span>Command prompt</span></div><pre class="cmd"><code>cmdkey /list</code></pre></div>
+    
+  </li>
+      </ol>
+    </section>
+    <section class="blk">
+      <h2 class="lbl">The fix</h2>
+      <div class="fix"><p>Update the stored password at the source, then unlock the account if it locked. Unlocking first just starts the next lockout.</p></div>
+    </section>
+    <section class="blk">
+      <h2 class="lbl">Source</h2>
+      <p class="src"><a href="https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4625" target="_blank" rel="noopener">Microsoft, event 4625 status codes</a> &middot; checked 25 December 2026</p>
+    </section>
+    <section class="blk">
+      <h2 class="lbl">Next</h2>
+      <div class="related">
+        <a href="ad-kerberos-0x18.html">Kerberos 0x18 &middot; Event 4771, Kerberos pre-authentication failed, fail...</a>
+        <a href="ad-event-4625.html">Event 4625 &middot; An account failed to log on</a>
+        <a href="ad-event-4740.html">Event 4740 &middot; A user account was locked out</a>
+      </div>
+    </section>
+  </article>
+</main>
+<footer class="pg">
+  <div class="wrap">
+    <p>Checks are a working order for a first-line engineer, not a vendor document. Every entry links to the vendor source it is built from.</p>
+    <p>Code meanings verified against Citrix and Microsoft documentation on 25 December 2026. No account, no tracking, no cookies.</p>
+  </div>
+</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

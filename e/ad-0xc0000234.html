@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0xC0000234: The referenced account is currently locked out and may not be logged on to</title>
+<meta name="description" content="Too many bad passwords reached the lockout threshold. The account is fine and the password may even be right now; the lock itself is what is blocking.">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="0xC0000234: The referenced account is currently locked out and may not be logged on to">
+<meta property="og:description" content="Too many bad passwords reached the lockout threshold. The account is fine and the password may even be right now; the lock itself is what is blocking.">
+<meta property="og:type" content="article">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b6b5f'/%3E%3Cpath d='M19.5 7 12.5 25' stroke='white' stroke-width='3.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"0xC0000234: The referenced account is currently locked out and may not be logged on to","about":"Windows / AD","dateModified":"2026-12-25","isPartOf":{"@type":"WebSite","name":"First Line"}}</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="mark">/</span>First Line<span class="dim">&nbsp;error lookup</span></a>
+    <span class="head-note">40 codes · checked 25 December 2026</span>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="crumbs"><a href="../index.html">&larr; All codes</a></nav>
+  <article class="sheet">
+    <header>
+      <div class="top"><span class="code">0xC0000234</span><span class="tag">Windows / AD</span><span class="tag">&middot; 4 checks</span></div>
+      <h1>The referenced account is currently locked out and may not be logged on to</h1>
+    </header>
+    <section class="blk">
+      <h2 class="lbl">What it means</h2>
+      <p class="lede">Too many bad passwords reached the lockout threshold. The account is fine and the password may even be right now; the lock itself is what is blocking.</p>
+    </section>
+    <section class="blk"><h2 class="lbl">Likely causes</h2><ul class="causes"><li>A device or service with a stale password retrying on a schedule</li><li>Someone typing the wrong password repeatedly</li><li>A password change that did not reach every stored copy: phone mail, mapped drive, scheduled task, service account, RDP session</li><li>Pass-through authentication counting cloud sign-ins against the on-premises threshold</li></ul></section>
+    <section class="blk">
+      <h2 class="lbl">Check in this order</h2>
+      <ol class="steps">
+<li>
+    <p class="step-do">Read 4740 on the PDC emulator and get the Caller Computer Name. In the event XML it is stored in TargetDomainName.</p>
+    <div class="cmdwrap"><div class="cmdbar"><span>PowerShell</span></div><pre class="cmd"><code>$pdc = (Get-ADDomain).PDCEmulator
+Get-WinEvent -ComputerName $pdc -FilterHashtable @{LogName='Security'; Id=4740} -MaxEvents 20 | Format-List TimeCreated,Message</code></pre></div>
+    
+  </li>
+<li>
+    <p class="step-do">Compare badPwdCount and LastBadPasswordAttempt on every DC. These values are not replicated, so each DC tells you which site the attempts came through.</p>
+    <div class="cmdwrap"><div class="cmdbar"><span>PowerShell</span></div><pre class="cmd"><code>Get-ADDomainController -Filter * | ForEach-Object { $dc = $_.HostName; Get-ADUser alex -Server $dc -Properties LockedOut,badPwdCount,LastBadPasswordAttempt | Select @{n='DC';e={$dc}},LockedOut,badPwdCount,LastBadPasswordAttempt }</code></pre></div>
+    
+  </li>
+<li>
+    <p class="step-do">On the caller computer, read the 4625 events for that account and read the Logon Type.</p>
+    
+    <p class="why">Type 4 or 5 points at a task or service, 3 at a network client, 10 at RDP.</p>
+  </li>
+<li>
+    <p class="step-do">If no caller name is recorded, turn on Netlogon logging, reproduce, then search for the account.</p>
+    <div class="cmdwrap"><div class="cmdbar"><span>Command prompt</span></div><pre class="cmd"><code>nltest /dbflag:0x2080ffff
+:: reproduce, then read %windir%\debug\netlogon.log
+nltest /dbflag:0x0</code></pre></div>
+    
+  </li>
+      </ol>
+    </section>
+    <section class="blk">
+      <h2 class="lbl">The fix</h2>
+      <div class="fix"><p>Fix the source first, then unlock. Unlocking before the stale credential is found only starts the next lockout. Verify with no new 4740 across a full cycle of whatever caused it: a daily task needs a day, not five minutes.</p></div>
+    </section>
+    <section class="blk">
+      <h2 class="lbl">Source</h2>
+      <p class="src"><a href="https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4740" target="_blank" rel="noopener">Microsoft, event 4740; 4625 status codes</a> &middot; checked 25 December 2026</p>
+    </section>
+    <section class="blk">
+      <h2 class="lbl">Next</h2>
+      <div class="related">
+        <a href="ad-event-4740.html">Event 4740 &middot; A user account was locked out</a>
+        <a href="ad-0xc000006d.html">0xC000006D &middot; Logon failure: the user name or password is incorrec...</a>
+        <a href="ad-0xc000006a.html">0xC000006A &middot; User name is correct but the password is wrong</a>
+      </div>
+    </section>
+  </article>
+</main>
+<footer class="pg">
+  <div class="wrap">
+    <p>Checks are a working order for a first-line engineer, not a vendor document. Every entry links to the vendor source it is built from.</p>
+    <p>Code meanings verified against Citrix and Microsoft documentation on 25 December 2026. No account, no tracking, no cookies.</p>
+  </div>
+</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

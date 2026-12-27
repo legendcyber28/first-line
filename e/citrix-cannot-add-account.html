@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cannot add account: Cannot add account, or your account cannot be added at this time</title>
+<meta name="description" content="The client cannot complete store discovery against the URL the user typed. It never gets as far as a session, so this is a store URL or beacon problem.">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="Cannot add account: Cannot add account, or your account cannot be added at this time">
+<meta property="og:description" content="The client cannot complete store discovery against the URL the user typed. It never gets as far as a session, so this is a store URL or beacon problem.">
+<meta property="og:type" content="article">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b6b5f'/%3E%3Cpath d='M19.5 7 12.5 25' stroke='white' stroke-width='3.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Cannot add account: Cannot add account, or your account cannot be added at this time","about":"Citrix","dateModified":"2026-12-25","isPartOf":{"@type":"WebSite","name":"First Line"}}</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="mark">/</span>First Line<span class="dim">&nbsp;error lookup</span></a>
+    <span class="head-note">40 codes · checked 25 December 2026</span>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="crumbs"><a href="../index.html">&larr; All codes</a></nav>
+  <article class="sheet">
+    <header>
+      <div class="top"><span class="code">Cannot add account</span><span class="tag">Citrix</span><span class="tag">&middot; 4 checks</span></div>
+      <h1>Cannot add account, or your account cannot be added at this time</h1>
+    </header>
+    <section class="blk">
+      <h2 class="lbl">What it means</h2>
+      <p class="lede">The client cannot complete store discovery against the URL the user typed. It never gets as far as a session, so this is a store URL or beacon problem.</p>
+    </section>
+    <section class="blk"><h2 class="lbl">Likely causes</h2><ul class="causes"><li>Wrong store URL: missing /Citrix/Store, or an old Web Interface address</li><li>Beacon points at an internal address the client cannot reach</li><li>Authentication at the gateway failing before discovery, so the client sees an empty answer</li><li>Proxy or certificate failure on the discovery request itself</li></ul></section>
+    <section class="blk">
+      <h2 class="lbl">Check in this order</h2>
+      <ol class="steps">
+<li>
+    <p class="step-do">Test discovery from the endpoint with the same URL the user typed.</p>
+    <div class="cmdwrap"><div class="cmdbar"><span>PowerShell</span></div><pre class="cmd"><code>Invoke-WebRequest &quot;https://gateway.company.com/Citrix/Store/discovery&quot; -UseBasicParsing | Select StatusCode</code></pre></div>
+    
+  </li>
+<li>
+    <p class="step-do">Confirm the exact store path in StoreFront. A trailing slash and a missing /Citrix/Store both break this.</p>
+    
+    
+  </li>
+<li>
+    <p class="step-do">Check whether the gateway is in front of the store. If so, the client needs the gateway URL, not the StoreFront URL.</p>
+    
+    
+  </li>
+<li>
+    <p class="step-do">Read the client logs from tray, Advanced Preferences, Log collection.</p>
+    
+    
+  </li>
+      </ol>
+    </section>
+    <section class="blk">
+      <h2 class="lbl">The fix</h2>
+      <div class="fix"><p>Correct the store URL and beacon, or fix the authentication path at the gateway. Have the user remove the account and add it again with the right URL.</p></div>
+    </section>
+    <section class="blk">
+      <h2 class="lbl">Source</h2>
+      <p class="src"><a href="https://docs.citrix.com/en-us/citrix-workspace-app-for-windows/2507-1-ltsr/troubleshooting.html" target="_blank" rel="noopener">Citrix Workspace app troubleshooting</a> &middot; checked 25 December 2026</p>
+    </section>
+    <section class="blk">
+      <h2 class="lbl">Next</h2>
+      <div class="related">
+        <a href="citrix-html5-websocket.html">WebSocket failed &middot; Cannot create a secure connection in this browser, o...</a>
+        <a href="citrix-1030.html">Error 1030 &middot; The connection to &quot;AppName&quot; failed with status (1030...</a>
+        <a href="citrix-2312.html">Error 2312 &middot; The Citrix online plug-in received a corrupt ICA fil...</a>
+      </div>
+    </section>
+  </article>
+</main>
+<footer class="pg">
+  <div class="wrap">
+    <p>Checks are a working order for a first-line engineer, not a vendor document. Every entry links to the vendor source it is built from.</p>
+    <p>Code meanings verified against Citrix and Microsoft documentation on 25 December 2026. No account, no tracking, no cookies.</p>
+  </div>
+</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

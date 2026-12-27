@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0xC0000413: The machine is protected by an authentication firewall</title>
+<meta name="description" content="A trust with selective authentication is in place, and this account does not have Allowed to authenticate on the target computer object.">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="0xC0000413: The machine is protected by an authentication firewall">
+<meta property="og:description" content="A trust with selective authentication is in place, and this account does not have Allowed to authenticate on the target computer object.">
+<meta property="og:type" content="article">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b6b5f'/%3E%3Cpath d='M19.5 7 12.5 25' stroke='white' stroke-width='3.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"0xC0000413: The machine is protected by an authentication firewall","about":"Windows / AD","dateModified":"2026-12-25","isPartOf":{"@type":"WebSite","name":"First Line"}}</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="mark">/</span>First Line<span class="dim">&nbsp;error lookup</span></a>
+    <span class="head-note">40 codes · checked 25 December 2026</span>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="crumbs"><a href="../index.html">&larr; All codes</a></nav>
+  <article class="sheet">
+    <header>
+      <div class="top"><span class="code">0xC0000413</span><span class="tag">Windows / AD</span><span class="tag">&middot; 2 checks</span></div>
+      <h1>The machine is protected by an authentication firewall</h1>
+    </header>
+    <section class="blk">
+      <h2 class="lbl">What it means</h2>
+      <p class="lede">A trust with selective authentication is in place, and this account does not have Allowed to authenticate on the target computer object.</p>
+    </section>
+    <section class="blk"><h2 class="lbl">Likely causes</h2><ul class="causes"><li>Selective authentication on a cross-forest trust, with the permission never granted</li><li>The permission was granted on the wrong object</li><li>A migration moved the account and the permission did not follow</li></ul></section>
+    <section class="blk">
+      <h2 class="lbl">Check in this order</h2>
+      <ol class="steps">
+<li>
+    <p class="step-do">Check the Allowed to authenticate permission on the computer object in the trusting domain.</p>
+    
+    
+  </li>
+<li>
+    <p class="step-do">Confirm the trust really uses selective authentication before you go further.</p>
+    <div class="cmdwrap"><div class="cmdbar"><span>PowerShell</span></div><pre class="cmd"><code>Get-ADTrust -Filter * | Select Name,Direction,SelectiveAuthentication</code></pre></div>
+    
+  </li>
+      </ol>
+    </section>
+    <section class="blk">
+      <h2 class="lbl">The fix</h2>
+      <div class="fix"><p>Grant Allowed to authenticate to the correct group on the target computer object, rather than widening the trust.</p></div>
+    </section>
+    <section class="blk">
+      <h2 class="lbl">Source</h2>
+      <p class="src"><a href="https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4625" target="_blank" rel="noopener">Microsoft, event 4625 status codes</a> &middot; checked 25 December 2026</p>
+    </section>
+    <section class="blk">
+      <h2 class="lbl">Next</h2>
+      <div class="related">
+        <a href="ad-0xc000006e.html">0xC000006E &middot; Account restriction</a>
+        <a href="ad-0xc000006f.html">0xC000006F &middot; Logon outside authorized hours</a>
+        <a href="ad-0xc0000070.html">0xC0000070 &middot; Logon from an unauthorized workstation</a>
+      </div>
+    </section>
+  </article>
+</main>
+<footer class="pg">
+  <div class="wrap">
+    <p>Checks are a working order for a first-line engineer, not a vendor document. Every entry links to the vendor source it is built from.</p>
+    <p>Code meanings verified against Citrix and Microsoft documentation on 25 December 2026. No account, no tracking, no cookies.</p>
+  </div>
+</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

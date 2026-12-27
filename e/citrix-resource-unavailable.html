@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resource unavailable: The resource is unavailable currently. Try again later.</title>
+<meta name="description" content="The Controller knows about the resource but will not broker it right now. Capacity, maintenance or a policy is holding it back.">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="Resource unavailable: The resource is unavailable currently. Try again later.">
+<meta property="og:description" content="The Controller knows about the resource but will not broker it right now. Capacity, maintenance or a policy is holding it back.">
+<meta property="og:type" content="article">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b6b5f'/%3E%3Cpath d='M19.5 7 12.5 25' stroke='white' stroke-width='3.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Resource unavailable: The resource is unavailable currently. Try again later.","about":"Citrix","dateModified":"2026-12-25","isPartOf":{"@type":"WebSite","name":"First Line"}}</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="mark">/</span>First Line<span class="dim">&nbsp;error lookup</span></a>
+    <span class="head-note">40 codes · checked 25 December 2026</span>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="crumbs"><a href="../index.html">&larr; All codes</a></nav>
+  <article class="sheet">
+    <header>
+      <div class="top"><span class="code">Resource unavailable</span><span class="tag">Citrix</span><span class="tag">&middot; 3 checks</span></div>
+      <h1>The resource is unavailable currently. Try again later.</h1>
+    </header>
+    <section class="blk">
+      <h2 class="lbl">What it means</h2>
+      <p class="lede">The Controller knows about the resource but will not broker it right now. Capacity, maintenance or a policy is holding it back.</p>
+    </section>
+    <section class="blk"><h2 class="lbl">Likely causes</h2><ul class="causes"><li>Every machine in the delivery group is at its session limit</li><li>The delivery group or machines are in maintenance mode</li><li>The published resource was disabled or removed</li><li>The user is not entitled to the resource through their delivery group</li></ul></section>
+    <section class="blk">
+      <h2 class="lbl">Check in this order</h2>
+      <ol class="steps">
+<li>
+    <p class="step-do">Check machine state and session counts for the delivery group.</p>
+    <div class="cmdwrap"><div class="cmdbar"><span>PowerShell</span></div><pre class="cmd"><code>Get-BrokerMachine | Where-Object { $_.DesktopGroupName -eq &quot;DG-Name&quot; } | Select MachineName,RegistrationState,InMaintenanceMode,CurrentSessionCount,LoadIndex</code></pre></div>
+    
+  </li>
+<li>
+    <p class="step-do">Confirm the resource is still enabled and the user is in a group that grants it.</p>
+    <div class="cmdwrap"><div class="cmdbar"><span>PowerShell</span></div><pre class="cmd"><code>Get-BrokerApplication -Name &quot;AppName&quot; | Select Name,Enabled,DesktopGroupName</code></pre></div>
+    
+  </li>
+<li>
+    <p class="step-do">Check whether maintenance windows overlap the time the user is reporting.</p>
+    
+    
+  </li>
+      </ol>
+    </section>
+    <section class="blk">
+      <h2 class="lbl">The fix</h2>
+      <div class="fix"><p>Add capacity, end a maintenance window, or correct the entitlement. This is an admin-side fix every time.</p></div>
+    </section>
+    <section class="blk">
+      <h2 class="lbl">Source</h2>
+      <p class="src"><a href="https://support.citrix.com/external/article/CTX691223/citrix-virtual-apps-and-desktops-session.html" target="_blank" rel="noopener">Citrix CTX292823, CTX482348</a> &middot; checked 25 December 2026</p>
+    </section>
+    <section class="blk">
+      <h2 class="lbl">Next</h2>
+      <div class="related">
+        <a href="citrix-cannot-start-app.html">Cannot Start App &middot; Cannot Start App, or Cannot start Desktop</a>
+        <a href="citrix-not-trusted-ica.html">Server not trusted for ICA &middot; The server is not trusted for ICA connections, or Un...</a>
+        <a href="citrix-html5-websocket.html">WebSocket failed &middot; Cannot create a secure connection in this browser, o...</a>
+      </div>
+    </section>
+  </article>
+</main>
+<footer class="pg">
+  <div class="wrap">
+    <p>Checks are a working order for a first-line engineer, not a vendor document. Every entry links to the vendor source it is built from.</p>
+    <p>Code meanings verified against Citrix and Microsoft documentation on 25 December 2026. No account, no tracking, no cookies.</p>
+  </div>
+</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

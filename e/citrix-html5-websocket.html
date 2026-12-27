@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WebSocket failed: Cannot create a secure connection in this browser, or Failed to construct WebSocket</title>
+<meta name="description" content="The HTML5 client could not open its WebSocket back to the gateway. The browser refused the connection before Citrix was involved.">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="WebSocket failed: Cannot create a secure connection in this browser, or Failed to construct WebSocket">
+<meta property="og:description" content="The HTML5 client could not open its WebSocket back to the gateway. The browser refused the connection before Citrix was involved.">
+<meta property="og:type" content="article">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b6b5f'/%3E%3Cpath d='M19.5 7 12.5 25' stroke='white' stroke-width='3.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"WebSocket failed: Cannot create a secure connection in this browser, or Failed to construct WebSocket","about":"Citrix","dateModified":"2026-12-25","isPartOf":{"@type":"WebSite","name":"First Line"}}</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="mark">/</span>First Line<span class="dim">&nbsp;error lookup</span></a>
+    <span class="head-note">40 codes · checked 25 December 2026</span>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="crumbs"><a href="../index.html">&larr; All codes</a></nav>
+  <article class="sheet">
+    <header>
+      <div class="top"><span class="code">WebSocket failed</span><span class="tag">Citrix</span><span class="tag">&middot; 3 checks</span></div>
+      <h1>Cannot create a secure connection in this browser, or Failed to construct WebSocket</h1>
+    </header>
+    <section class="blk">
+      <h2 class="lbl">What it means</h2>
+      <p class="lede">The HTML5 client could not open its WebSocket back to the gateway. The browser refused the connection before Citrix was involved.</p>
+    </section>
+    <section class="blk"><h2 class="lbl">Likely causes</h2><ul class="causes"><li>A proxy or content filter blocking WebSocket upgrade requests</li><li>TLS inspection breaking the wss:// handshake</li><li>A browser policy or extension blocking mixed content</li><li>Gateway not configured for the WebSocket path</li></ul></section>
+    <section class="blk">
+      <h2 class="lbl">Check in this order</h2>
+      <ol class="steps">
+<li>
+    <p class="step-do">Open the browser developer tools, Network tab, filter to WS, and read the failure. It will name the reason.</p>
+    
+    <p class="why">This one is answered by the browser, not by Citrix logs.</p>
+  </li>
+<li>
+    <p class="step-do">Test in a browser with no extensions and no proxy, on a different network.</p>
+    
+    
+  </li>
+<li>
+    <p class="step-do">Check the proxy for WebSocket upgrade support on the gateway host.</p>
+    
+    
+  </li>
+      </ol>
+    </section>
+    <section class="blk">
+      <h2 class="lbl">The fix</h2>
+      <div class="fix"><p>Allow WebSocket upgrades to the gateway and exclude it from TLS inspection. Otherwise use the native Workspace app for that user.</p></div>
+    </section>
+    <section class="blk">
+      <h2 class="lbl">Source</h2>
+      <p class="src"><a href="https://support.citrix.com/external/article/CTX691223/citrix-virtual-apps-and-desktops-session.html" target="_blank" rel="noopener">Citrix CTX134123</a> &middot; checked 25 December 2026</p>
+    </section>
+    <section class="blk">
+      <h2 class="lbl">Next</h2>
+      <div class="related">
+        <a href="citrix-not-trusted-ica.html">Server not trusted for ICA &middot; The server is not trusted for ICA connections, or Un...</a>
+        <a href="citrix-cannot-add-account.html">Cannot add account &middot; Cannot add account, or your account cannot be added ...</a>
+        <a href="citrix-1030.html">Error 1030 &middot; The connection to &quot;AppName&quot; failed with status (1030...</a>
+      </div>
+    </section>
+  </article>
+</main>
+<footer class="pg">
+  <div class="wrap">
+    <p>Checks are a working order for a first-line engineer, not a vendor document. Every entry links to the vendor source it is built from.</p>
+    <p>Code meanings verified against Citrix and Microsoft documentation on 25 December 2026. No account, no tracking, no cookies.</p>
+  </div>
+</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

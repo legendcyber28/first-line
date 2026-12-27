@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First Line: Citrix and Active Directory error lookup</title>
+<meta name="description" content="Look up a Citrix Workspace or Windows Active Directory error and get the likely cause, the checks to run in order, and the fix. 40 codes, each linked to the vendor source.">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="First Line: Citrix and Active Directory error lookup">
+<meta property="og:description" content="Look up a Citrix Workspace or Windows Active Directory error and get the likely cause, the checks to run in order, and the fix. 40 codes, each linked to the vendor source.">
+<meta property="og:type" content="article">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b6b5f'/%3E%3Cpath d='M19.5 7 12.5 25' stroke='white' stroke-width='3.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/styles.css">
+
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="mark">/</span>First Line<span class="dim">&nbsp;error lookup</span></a>
+    <span class="head-note">40 codes · checked 25 December 2026</span>
+  </div>
+</header>
+<section class="hero">
+  <div class="wrap">
+    <h1>Look up the error. Get the checks in order.</h1>
+    <p>Citrix Workspace and Windows / Active Directory failures, written as the order a first-line engineer should actually run them. Paste the whole error message or type the code.</p>
+    <div class="search">
+      <svg class="ico" width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.6" stroke="currentColor" stroke-width="1.8"/><path d="M12.9 12.9 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <input id="q" type="search" autocomplete="off" spellcheck="false" aria-label="Search error codes"
+             placeholder="Error 1030, 0xC0000234, or paste the message">
+      <span class="kbd">/</span>
+    </div>
+    <div class="filters" role="group" aria-label="Filter by product">
+      <button type="button" class="chip" data-product="all" aria-pressed="true">All</button>
+      <button type="button" class="chip" data-product="Citrix" aria-pressed="false">Citrix</button>
+      <button type="button" class="chip" data-product="Windows / AD" aria-pressed="false">Windows / AD</button>
+      <span class="count" id="count">40 codes</span>
+    </div>
+  </div>
+</section>
+<main class="wrap">
+  <div class="list-head"><h2>All entries</h2></div>
+  <ul class="results" id="results">
+<li data-product="Citrix" data-code="1030 error 1030" data-title="the connection to &quot;appname&quot; failed with status (1030)" data-hay="1030 error 1030 citrix the connection to &quot;appname&quot; failed with status (1030) the client got an ica file from storefront and could not reach the machine that file named. 1030 is a container for several unrelated faults, so the ica file is the first thing to read, not the last. secure ticket authority (sta) ids on the gateway do not match the stas on storefront firewall blocking tcp 1494 and 2598 from the gateway snip (not the vip) to the vda storefront did not recognise the session as a gateway connection and handed out the vda&#39;s internal address proxy settings on the client or in default.ica dns: the client or gateway cannot resolve the vda by the name in the ica file get the ica file the client actually used and read the address it contains. a 10.x or 192.168.x address for a user who is outside the network means storefront gave out the internal path instead of the gateway. dir &quot;%userprofile%\downloads\*.ica&quot; /od compare the sta list on the gateway with the one on storefront. both must name the same delivery controllers. a leftover appcontroller or old controller sta here is the classic cause. one extra or stale sta is enough to break launch. from the gateway snip, test the vda on both ica ports. session reliability (2598) is the one people forget. test-netconnection vda01.corp.local -port 1494 test-netconnection vda01.corp.local -port 2598 turn off session reliability on the gateway in storefront, then launch again. the error usually becomes specific instead of 1030. useful when the generic code is hiding the real one. re-enable afterwards. check client proxy configuration. if the user reaches the internet through a proxy, the ica file needs the gateway&#39;s fqdn, not a bare host name. ">
+  <a class="hit" href="e/citrix-1030.html">
+    <span class="top"><span class="code">Error 1030</span><span class="tag">Citrix</span><span class="tag">&middot; 5 checks</span></span>
+    <span class="t">The connection to &quot;AppName&quot; failed with status (1030)</span>
+    <span class="m">The client got an ICA file from StoreFront and could not reach the machine that file named. 1030 is a container for several unrelated faults, so the ICA file is the first thing to read, not the last.</span>
+  </a>
+</li>
+<li data-product="Citrix" data-code="2312 error 2312" data-title="the citrix online plug-in received a corrupt ica file" data-hay="2312 error 2312 citrix the citrix online plug-in received a corrupt ica file the client received an ica file it could not parse. either the download was truncated or empty, or something on the endpoint stopped the file from being written. antivirus or endpoint protection blocking or quarantining the .ica file in %temp% the .ica download arrived empty because a proxy or content filter stripped it a stale or partial file left over from a failed launch missing [applicationserver] section because the file was truncated mid-download find the newest .ica file and check its size. zero bytes confirms the file never arrived. dir &quot;%temp%\*.ica&quot; /od dir &quot;%userprofile%\downloads\*.ica&quot; /od open it in notepad. you should see a [wfclient] and an [applicationserver] section. a truncated file just stops. notepad &quot;%temp%\launch.ica&quot; check the endpoint protection log for the .ica file at the time of the failure. script-blocking rules on %temp% are the usual culprit. if it was quarantined, the size will be zero and the log will name the rule. clear the cache and try once more, to rule out a stale file. del /q &quot;%temp%\*.ica&quot;">
+  <a class="hit" href="e/citrix-2312.html">
+    <span class="top"><span class="code">Error 2312</span><span class="tag">Citrix</span><span class="tag">&middot; 4 checks</span></span>
+    <span class="t">The Citrix online plug-in received a corrupt ICA file</span>
+    <span class="m">The client received an ICA file it could not parse. Either the download was truncated or empty, or something on the endpoint stopped the file from being written.</span>
+  </a>
+</li>
+<li data-product="Citrix" data-code="2320 error 2320" data-title="cannot start apps. please run reset citrix workspace to resolve a lockdown conflict for legacylocalusernameandpassword" data-hay="2320 error 2320 citrix cannot start apps. please run reset citrix workspace to resolve a lockdown conflict for legacylocalusernameandpassword the client is enforcing a lockdown profile that asks for a credential value the installed client version will not supply. the conflict is between policy and client version, not between the user and their password. a lockdown profile enabling legacylocalusernameandpassword left over from an older receiver build a group policy lockdown profile applied to a client version that no longer reads that value two conflicting citrix policies landing on the same machine, often in multi-site environments check which citrix policies are actually applied to the machine, rather than which ones should be. gpresult /h %temp%\rsop.html look for the lockdown value under the policy hive. reg query &quot;hklm\software\policies\citrix\ica client\engine\lockdown profiles\all regions&quot; /s try the client&#39;s own reset first, from the tray icon: troubleshooting, then reset app data. resetting is quick and rules the local profile out before you touch policy. ">
+  <a class="hit" href="e/citrix-2320.html">
+    <span class="top"><span class="code">Error 2320</span><span class="tag">Citrix</span><span class="tag">&middot; 3 checks</span></span>
+    <span class="t">Cannot start apps. Please run Reset Citrix Workspace to resolve a lockdown conflict for LegacyLocalUserNameAndPassword</span>
+    <span class="m">The client is enforcing a lockdown profile that asks for a credential value the installed client version will not supply. The conflict is between policy and client version, not between the user and their password.</span>
+  </a>
+</li>
+<li data-product="Citrix" data-code="ssl 61 ssl error 61" data-title="you have not chosen to trust &quot;certificate authority&quot;, the issuer of the server&#39;s security certificate" data-hay="ssl 61 ssl error 61 citrix you have not chosen to trust &quot;certificate authority&quot;, the issuer of the server&#39;s security certificate the endpoint cannot find the root certificate that signed the gateway&#39;s certificate. the connection is refused before authentication, so credentials never get a chance to be wrong. the gateway uses a certificate from a private or internal ca the endpoint does not trust the server is sending an incomplete chain: the intermediate is missing from the certificate binding a tls-inspecting proxy on the endpoint is presenting its own certificate on macos, the root was added to the login keychain instead of the system keychain read the certificate chain the server actually sends, and check whether the root is one you own. openssl s_client -connect gateway.company.com:443 -servername gateway.company.com -showcerts if the chain is incomplete, fix it at the source. bind the intermediate certificates to the gateway certificate rather than installing the root on every endpoint. one fix at the gateway beats a certificate deployment to thousands of laptops. if the ca is genuinely private, publish the root through group policy to trusted root certification authorities, and confirm the user&#39;s machine picked it up. certlm.msc on macos, the root must be in the system keychain and set to always trust, not the login keychain. sudo security add-trusted-cert -d -r trustroot -k /library/keychains/system.keychain root.cer">
+  <a class="hit" href="e/citrix-ssl-61.html">
+    <span class="top"><span class="code">SSL Error 61</span><span class="tag">Citrix</span><span class="tag">&middot; 4 checks</span></span>
+    <span class="t">You have not chosen to trust &quot;Certificate Authority&quot;, the issuer of the server's security certificate</span>
+    <span class="m">The endpoint cannot find the root certificate that signed the gateway's certificate. The connection is refused before authentication, so credentials never get a chance to be wrong.</span>
+  </a>
+</li>
+<li data-product="Citrix" data-code="ssl 70 ssl error 70" data-title="the server certificate has expired" data-hay="ssl 70 ssl error 70 citrix the server certificate has expired the certificate presented by the gateway is past its expiry date. everything else can be correct and the launch still fails. the gateway certificate expired and nobody renewed it the endpoint&#39;s clock is wrong, so a valid certificate looks expired a load balancer is still serving an old certificate on one node read the expiry date straight from the server, not from a spreadsheet. openssl s_client -connect gateway.company.com:443 -servername gateway.company.com 2&gt;$null | select-string &quot;notafter&quot; check the endpoint clock against a known time source. w32tm /query /source w32tm /stripchart /computer:time.windows.com /samples:1 if there are several gateway nodes, check each one. one stale node produces failures that look random. ">
+  <a class="hit" href="e/citrix-ssl-70.html">
+    <span class="top"><span class="code">SSL Error 70</span><span class="tag">Citrix</span><span class="tag">&middot; 3 checks</span></span>
+    <span class="t">The server certificate has expired</span>
+    <span class="m">The certificate presented by the gateway is past its expiry date. Everything else can be correct and the launch still fails.</span>
+  </a>
+</li>
+<li data-product="Citrix" data-code="ssl 51 ssl error 51" data-title="a certificate revoked alert was received" data-hay="ssl 51 ssl error 51 citrix a certificate revoked alert was received the client was told, during the handshake, that a certificate in the chain has been revoked. the gateway certificate was revoked and reissued, and the old one is still bound somewhere a proxy performing tls inspection is revoking or replacing certificates mid-chain crl or ocsp reachability problems that surface as a revocation answer check the serial number on the certificate the server presents against the ca&#39;s revocation list. look for a tls-inspecting proxy on the endpoint or the path. if the issuer is not your ca, that is the answer. openssl s_client -connect gateway.company.com:443 -showcerts 2&gt;$null | select-string &quot;issuer=&quot; confirm the endpoint can reach the crl or ocsp responder the certificate names. ">
+  <a class="hit" href="e/citrix-ssl-51.html">
+    <span class="top"><span class="code">SSL Error 51</span><span class="tag">Citrix</span><span class="tag">&middot; 3 checks</span></span>
+    <span class="t">A certificate revoked alert was received</span>
+    <span class="m">The client was told, during the handshake, that a certificate in the chain has been revoked.</span>
+  </a>
+</li>
+<li data-product="Citrix" data-code="ssl 31 ssl error 31" data-title="the connection failed with status (unknown client error 1110). ssl error 31" data-hay="ssl 31 ssl error 31 citrix the connection failed with status (unknown client error 1110). ssl error 31 the ssl layer was handed a context it considers invalid for the call being made. in practice this shows up with 1110 as a failed handshake against the gateway, not as a certificate trust problem. a stale or corrupted citrix client cache after an upgrade tls version or cipher mismatch between client and gateway after one side was hardened a third-party network filter or proxy in the path rewriting the handshake reset the client profile from the tray icon: troubleshooting, then reset app data. fastest way to rule out a corrupted local state after an upgrade. confirm the tls versions the gateway accepts, and what the endpoint offers. openssl s_client -connect gateway.company.com:443 -tls1_2 test the same launch from a machine on a different network path, to separate endpoint from network. ">
+  <a class="hit" href="e/citrix-ssl-31.html">
+    <span class="top"><span class="code">SSL Error 31</span><span class="tag">Citrix</span><span class="tag">&middot; 3 checks</span></span>
+    <span class="t">The connection failed with status (Unknown client error 1110). SSL Error 31</span>
+    <span class="m">The SSL layer was handed a context it considers invalid for the call being made. In practice this shows up with 1110 as a failed handshake against the gateway, not as a certificate trust problem.</span>
+  </a>
+</li>
+<li data-product="Citrix" data-code="ssl 20 ssl error 20" data-title="the data received is not a complete packet" data-hay="ssl 20 ssl error 20 citrix the data received is not a complete packet a tls record arrived incomplete. this is a transport problem, not a trust problem, and it is often the first sign of an mtu or middlebox issue. mtu or fragmentation problems on a vpn or mobile link a firewall or proxy dropping or truncating large tls records unstable wi-fi or a captive portal intercepting the connection test the same user on a different network, ideally wired or a different provider. if it works elsewhere, stop looking at the gateway. check the path mtu and look for fragmentation black holes. ping gateway.company.com -f -l 1472 look for a captive portal: open any https site and confirm the certificate is the real one. ">
+  <a class="hit" href="e/citrix-ssl-20.html">
+    <span class="top"><span class="code">SSL Error 20</span><span class="tag">Citrix</span><span class="tag">&middot; 3 checks</span></span>
+    <span class="t">The data received is not a complete packet</span>
+    <span class="m">A TLS record arrived incomplete. This is a transport problem, not a trust problem, and it is often the first sign of an MTU or middlebox issue.</span>
+  </a>
+</li>
+<li data-product="Citrix" data-code="ssl 60 ssl error 60" data-title="a self-signed certificate was received at zero depth" data-hay="ssl 60 ssl error 60 citrix a self-signed certificate was received at zero depth the certificate the server presented is self-signed and nothing above it vouches for it. the endpoint has no way to trust it unless you put that certificate in its store. the gateway is still using its factory self-signed certificate a lab or pilot environment that was never given a real certificate a proxy replacing the certificate with its own confirm the issuer and subject are the same name. that is what self-signed means in one look. openssl s_client -connect gateway.company.com:443 -showcerts 2&gt;$null | select-string &quot;subject=|issuer=&quot; check whether this is a production gateway at all. a self-signed certificate on production is the finding, not the symptom. ">
+  <a class="hit" href="e/citrix-ssl-60.html">
+    <span class="top"><span class="code">SSL Error 60</span><span class="tag">Citrix</span><span class="tag">&middot; 2 checks</span></span>
+    <span class="t">A self-signed certificate was received at zero depth</span>
+    <span class="m">The certificate the server presented is self-signed and nothing above it vouches for it. The endpoint has no way to trust it unless you put that certificate in its store.</span>
+  </a>
+</li>
+<li data-product="Citrix" data-code="socket 10060 socket error 10060" data-title="there is no citrix xenapp server configured on the specified address (socket error 10060)" data-hay="socket 10060 socket error 10060 citrix there is no citrix xenapp server configured on the specified address (socket error 10060) the tcp connection timed out. nothing answered on that address and port within the timeout, which points at routing, firewall or a dead listener rather than at credentials. firewall blocking 1494 or 2598 on the path the vda or gateway service is not listening, or the machine is off wrong address in the ica file, or dns resolving to a stale record network address translation not in place for the gateway test the port from the same network segment as the user. test-netconnection vda01.corp.local -port 1494 confirm the name resolves to the address you expect. resolve-dnsname vda01.corp.local check the listener on the target itself. get-nettcpconnection -localport 1494,2598 -state listen read the address out of the ica file, to be sure you are testing the machine the client is actually being sent to. ">
+  <a class="hit" href="e/citrix-socket-10060.html">
+    <span class="top"><span class="code">Socket Error 10060</span><span class="tag">Citrix</span><span class="tag">&middot; 4 checks</span></span>
+    <span class="t">There is no Citrix XenApp server configured on the specified address (Socket Error 10060)</span>
+    <span class="m">The TCP connection timed out. Nothing answered on that address and port within the timeout, which points at routing, firewall or a dead listener rather than at credentials.</span>
+  </a>
+</li>
+<li data-product="Citrix" data-code="socket 10057 socket error 10057" data-title="socket is not connected (socket error 10057)" data-hay="socket 10057 socket error 10057 citrix socket is not connected (socket error 10057) the client tried to send on a socket that was never connected. the connection attempt failed earlier and the failure surfaced here. the connection was torn down by a firewall or load balancer before the handshake finished session reliability reconnecting against a port that is not open a proxy that accepts the connection then closes it test 2598 separately from 1494. session reliability uses its own port and fails on its own. test-netconnection gateway.company.com -port 2598 check load balancer and firewall logs for resets at the time of the failure, rather than timeouts. try with session reliability disabled to confirm which path is broken. ">
+  <a class="hit" href="e/citrix-socket-10057.html">
+    <span class="top"><span class="code">Socket Error 10057</span><span class="tag">Citrix</span><span class="tag">&middot; 3 checks</span></span>
+    <span class="t">Socket is not connected (Socket Error 10057)</span>
+    <span class="m">The client tried to send on a socket that was never connected. The connection attempt failed earlier and the failure surfaced here.</span>
+  </a>
+</li>
+<li data-product="Citrix" data-code="1110 unknown client error 1110" data-title="the connection to &quot;appname&quot; failed with status (unknown client error 1110)" data-hay="1110 unknown client error 1110 citrix the connection to &quot;appname&quot; failed with status (unknown client error 1110) the client could not complete the connection to the vda. it is reported as unknown because the specific reason was lost between the gateway and the client, so the gateway and vda logs hold the real answer. vda not registered with a delivery controller, so no machine can be brokered gateway to vda path broken on 1494 or 2598 the vda is in maintenance mode or has no available sessions a certificate problem between gateway and vda on a tls-enabled vda check the vda&#39;s registration state on the controller before anything else. get-brokermachine -machinename vda01 | select machinename,registrationstate,inmaintenancemode,currentsessioncount read the vda&#39;s own event log for the launch window. get-winevent -logname application -maxevents 50 | where-object { $_.providername -like &quot;citrix*&quot; } test the ica ports from the gateway to the vda. test-netconnection vda01.corp.local -port 1494 confirm the user&#39;s session count. a host at its session limit answers with a failure that looks like this. ">
+  <a class="hit" href="e/citrix-1110.html">
+    <span class="top"><span class="code">Unknown client error 1110</span><span class="tag">Citrix</span><span class="tag">&middot; 4 checks</span></span>
+    <span class="t">The connection to &quot;AppName&quot; failed with status (Unknown client error 1110)</span>
+    <span class="m">The client could not complete the connection to the VDA. It is reported as unknown because the specific reason was lost between the gateway and the client, so the gateway and VDA logs hold the real answer.</span>
+  </a>
+</li>
+<li data-product="Citrix" data-code="ssl server ssl server not accepting" data-title="the citrix ssl server you have selected is not accepting connections" data-hay="ssl server ssl server not accepting citrix the citrix ssl server you have selected is not accepting connections the client reached the address in the ica file but nothing is listening for tls there. either the port is wrong or the listener is not running. the vda or gateway is not listening on 443 the ica file points at the wrong port after a gateway change a firewall is accepting the tcp handshake but the service behind it is down on linux vdas, the tls listener was never configured test the tls port directly. test-netconnection vda01.corp.local -port 443 check what is listening on the target. get-nettcpconnection -localport 443 -state listen | select localaddress,owningprocess read the port out of the ica file and confirm it matches the gateway configuration. ">
+  <a class="hit" href="e/citrix-ssl-not-accepting.html">
+    <span class="top"><span class="code">SSL server not accepting</span><span class="tag">Citrix</span><span class="tag">&middot; 3 checks</span></span>
+    <span class="t">The Citrix SSL server you have selected is not accepting connections</span>
+    <span class="m">The client reached the address in the ICA file but nothing is listening for TLS there. Either the port is wrong or the listener is not running.</span>
+  </a>
+</li>
+<li data-product="Citrix" data-code="cannot start app cannot start app" data-title="cannot start app, or cannot start desktop" data-hay="cannot start app cannot start app citrix cannot start app, or cannot start desktop broker and gateway did their job: a machine was found and a session was attempted. the session then failed to start on the vda, so the fault is inside the machine, not on the path. the published application&#39;s executable path or working directory is wrong the vda cannot start a session for that user: profile, gpo or shell issues antivirus or a security agent blocking the session launch the desktop or app was removed or renamed on the vda read the vda&#39;s citrix and windows event logs for the exact time of the failure. get-winevent -logname application -maxevents 100 | where-object { $_.providername -like &quot;citrix*&quot; -or $_.providername -eq &quot;application error&quot; } confirm the published executable exists at the path configured in the delivery group, on the machine the user landed on. test the same app as a different user on the same vda, to separate user profile from machine. check the vda&#39;s disk and profile store. a full profile store or a locked profile produces exactly this message. ">
+  <a class="hit" href="e/citrix-cannot-start-app.html">
+    <span class="top"><span class="code">Cannot Start App</span><span class="tag">Citrix</span><span class="tag">&middot; 4 checks</span></span>
+    <span class="t">Cannot Start App, or Cannot start Desktop</span>
+    <span class="m">Broker and gateway did their job: a machine was found and a session was attempted. The session then failed to start on the VDA, so the fault is inside the machine, not on the path.</span>
+  </a>
+</li>
+<li data-product="Citrix" data-code="resource unavailable resource unavailable" data-title="the resource is unavailable currently. try again later." data-hay="resource unavailable resource unavailable citrix the resource is unavailable currently. try again later. the controller knows about the resource but will not broker it right now. capacity, maintenance or a policy is holding it back. every machine in the delivery group is at its session limit the delivery group or machines are in maintenance mode the published resource was disabled or removed the user is not entitled to the resource through their delivery group check machine state and session counts for the delivery group. get-brokermachine | where-object { $_.desktopgroupname -eq &quot;dg-name&quot; } | select machinename,registrationstate,inmaintenancemode,currentsessioncount,loadindex confirm the resource is still enabled and the user is in a group that grants it. get-brokerapplication -name &quot;appname&quot; | select name,enabled,desktopgroupname check whether maintenance windows overlap the time the user is reporting. ">
+  <a class="hit" href="e/citrix-resource-unavailable.html">
+    <span class="top"><span class="code">Resource unavailable</span><span class="tag">Citrix</span><span class="tag">&middot; 3 checks</span></span>
+    <span class="t">The resource is unavailable currently. Try again later.</span>
+    <span class="m">The Controller knows about the resource but will not broker it right now. Capacity, maintenance or a policy is holding it back.</span>
+  </a>
+</li>
+<li data-product="Citrix" data-code="not trusted server not trusted for ica" data-title="the server is not trusted for ica connections, or unable to launch your application after an upgrade" data-hay="not trusted server not trusted for ica citrix the server is not trusted for ica connections, or unable to launch your application after an upgrade client selective trust settings were reset by a client upgrade, so the client now refuses to talk to a server it used to accept. it appears right after a receiver or workspace app upgrade. the client upgrade deleted hklm\software\citrix\ica client while the policy hive under hklm\software\policies\citrix\ica client kept the old trust settings client selective trust applied by group policy with a zone the server no longer falls into an internet zone change moving the gateway out of the trusted zone reapply policy first. this fixes most cases and takes seconds. gpupdate /force read the effective trust settings the client is using. reg query &quot;hklm\software\citrix\ica client\engine\configuration\region identification\trusted region\evidence&quot; /s check the internet explorer zone the gateway url now falls into, since client selective trust reads it. ">
+  <a class="hit" href="e/citrix-not-trusted-ica.html">
+    <span class="top"><span class="code">Server not trusted for ICA</span><span class="tag">Citrix</span><span class="tag">&middot; 3 checks</span></span>
+    <span class="t">The server is not trusted for ICA connections, or Unable to launch your application after an upgrade</span>
+    <span class="m">Client Selective Trust settings were reset by a client upgrade, so the client now refuses to talk to a server it used to accept. It appears right after a Receiver or Workspace app upgrade.</span>
+  </a>
+</li>
+<li data-product="Citrix" data-code="websocket websocket failed" data-title="cannot create a secure connection in this browser, or failed to construct websocket" data-hay="websocket websocket failed citrix cannot create a secure connection in this browser, or failed to construct websocket the html5 client could not open its websocket back to the gateway. the browser refused the connection before citrix was involved. a proxy or content filter blocking websocket upgrade requests tls inspection breaking the wss:// handshake a browser policy or extension blocking mixed content gateway not configured for the websocket path open the browser developer tools, network tab, filter to ws, and read the failure. it will name the reason. this one is answered by the browser, not by citrix logs. test in a browser with no extensions and no proxy, on a different network. check the proxy for websocket upgrade support on the gateway host. ">
+  <a class="hit" href="e/citrix-html5-websocket.html">
+    <span class="top"><span class="code">WebSocket failed</span><span class="tag">Citrix</span><span class="tag">&middot; 3 checks</span></span>
+    <span class="t">Cannot create a secure connection in this browser, or Failed to construct WebSocket</span>
+    <span class="m">The HTML5 client could not open its WebSocket back to the gateway. The browser refused the connection before Citrix was involved.</span>
+  </a>
+</li>
+<li data-product="Citrix" data-code="add account cannot add account" data-title="cannot add account, or your account cannot be added at this time" data-hay="add account cannot add account citrix cannot add account, or your account cannot be added at this time the client cannot complete store discovery against the url the user typed. it never gets as far as a session, so this is a store url or beacon problem. wrong store url: missing /citrix/store, or an old web interface address beacon points at an internal address the client cannot reach authentication at the gateway failing before discovery, so the client sees an empty answer proxy or certificate failure on the discovery request itself test discovery from the endpoint with the same url the user typed. invoke-webrequest &quot;https://gateway.company.com/citrix/store/discovery&quot; -usebasicparsing | select statuscode confirm the exact store path in storefront. a trailing slash and a missing /citrix/store both break this. check whether the gateway is in front of the store. if so, the client needs the gateway url, not the storefront url. read the client logs from tray, advanced preferences, log collection. ">
+  <a class="hit" href="e/citrix-cannot-add-account.html">
+    <span class="top"><span class="code">Cannot add account</span><span class="tag">Citrix</span><span class="tag">&middot; 4 checks</span></span>
+    <span class="t">Cannot add account, or your account cannot be added at this time</span>
+    <span class="m">The client cannot complete store discovery against the URL the user typed. It never gets as far as a session, so this is a store URL or beacon problem.</span>
+  </a>
+</li>
+<li data-product="Windows / AD" data-code="0xc000006d 0xc000006d" data-title="logon failure: the user name or password is incorrect" data-hay="0xc000006d 0xc000006d windows / ad logon failure: the user name or password is incorrect a generic wrapper. it says the logon failed, not why. the sub status field next to it in event 4625 holds the real reason, and reading past 0xc000006d is the whole job. wrong password (sub status 0xc000006a) user name does not exist (sub status 0xc0000064) account locked out (sub status 0xc0000234) lan manager authentication level mismatch between source and target, in event 4776 read the sub status, the logon type and the source network address from the 4625 event. those three fields answer it. get-winevent -filterhashtable @{logname=&#39;security&#39;; id=4625} -maxevents 5 | format-list timecreated,message look up the sub status in this tool and work from that entry instead of this one. 0xc000006d on its own is not actionable. ">
+  <a class="hit" href="e/ad-0xc000006d.html">
+    <span class="top"><span class="code">0xC000006D</span><span class="tag">Windows / AD</span><span class="tag">&middot; 2 checks</span></span>
+    <span class="t">Logon failure: the user name or password is incorrect</span>
+    <span class="m">A generic wrapper. It says the logon failed, not why. The Sub Status field next to it in event 4625 holds the real reason, and reading past 0xC000006D is the whole job.</span>
+  </a>
+</li>
+<li data-product="Windows / AD" data-code="0xc000006a 0xc000006a" data-title="user name is correct but the password is wrong" data-hay="0xc000006a 0xc000006a windows / ad user name is correct but the password is wrong the account exists and the name resolved. the password presented did not match. every one of these counts toward the account lockout threshold. a typo at the keyboard a service, scheduled task, mapped drive or mobile mail profile still holding the old password a saved credential in credential manager a disconnected rdp session reconnecting with a cached password read workstation name, source network address and caller process name from the 4625 events. that trio names the device and the process doing it. get-winevent -filterhashtable @{logname=&#39;security&#39;; id=4625} -maxevents 20 | where-object { $_.message -like &quot;*0xc000006a*&quot; } | format-list timecreated,message check the logon type. 4 or 5 means a task or service, 3 means a network client, 10 means rdp. the logon type decides where you go looking. on the caller machine, check credential manager and any saved connections. cmdkey /list">
+  <a class="hit" href="e/ad-0xc000006a.html">
+    <span class="top"><span class="code">0xC000006A</span><span class="tag">Windows / AD</span><span class="tag">&middot; 3 checks</span></span>
+    <span class="t">User name is correct but the password is wrong</span>
+    <span class="m">The account exists and the name resolved. The password presented did not match. Every one of these counts toward the account lockout threshold.</span>
+  </a>
+</li>
+<li data-product="Windows / AD" data-code="0xc0000064 0xc0000064" data-title="the user name does not exist" data-hay="0xc0000064 0xc0000064 windows / ad the user name does not exist the name presented is not an account the authenticating computer knows. the password was never checked. typo in the user name, or the wrong domain prefix (domain\user against a upn-only account) the account was renamed or deleted and something still uses the old name a local account logon against a domain account name, or the reverse a run of these across many names is account enumeration, not a user problem check the name as typed and where it came from. compare against the account&#39;s actual samaccountname and upn. get-aduser -filter &quot;samaccountname -eq &#39;alex&#39;&quot; -properties userprincipalname | select samaccountname,userprincipalname,enabled if several different names appear from one source, treat it as enumeration and look at the source address. that changes it from a support ticket to a security one. ">
+  <a class="hit" href="e/ad-0xc0000064.html">
+    <span class="top"><span class="code">0xC0000064</span><span class="tag">Windows / AD</span><span class="tag">&middot; 2 checks</span></span>
+    <span class="t">The user name does not exist</span>
+    <span class="m">The name presented is not an account the authenticating computer knows. The password was never checked.</span>
+  </a>
+</li>
+<li data-product="Windows / AD" data-code="0xc0000234 0xc0000234" data-title="the referenced account is currently locked out and may not be logged on to" data-hay="0xc0000234 0xc0000234 windows / ad the referenced account is currently locked out and may not be logged on to too many bad passwords reached the lockout threshold. the account is fine and the password may even be right now; the lock itself is what is blocking. a device or service with a stale password retrying on a schedule someone typing the wrong password repeatedly a password change that did not reach every stored copy: phone mail, mapped drive, scheduled task, service account, rdp session pass-through authentication counting cloud sign-ins against the on-premises threshold read 4740 on the pdc emulator and get the caller computer name. in the event xml it is stored in targetdomainname. $pdc = (get-addomain).pdcemulator get-winevent -computername $pdc -filterhashtable @{logname=&#39;security&#39;; id=4740} -maxevents 20 | format-list timecreated,message compare badpwdcount and lastbadpasswordattempt on every dc. these values are not replicated, so each dc tells you which site the attempts came through. get-addomaincontroller -filter * | foreach-object { $dc = $_.hostname; get-aduser alex -server $dc -properties lockedout,badpwdcount,lastbadpasswordattempt | select @{n=&#39;dc&#39;;e={$dc}},lockedout,badpwdcount,lastbadpasswordattempt } on the caller computer, read the 4625 events for that account and read the logon type. type 4 or 5 points at a task or service, 3 at a network client, 10 at rdp. if no caller name is recorded, turn on netlogon logging, reproduce, then search for the account. nltest /dbflag:0x2080ffff :: reproduce, then read %windir%\debug\netlogon.log nltest /dbflag:0x0">
+  <a class="hit" href="e/ad-0xc0000234.html">
+    <span class="top"><span class="code">0xC0000234</span><span class="tag">Windows / AD</span><span class="tag">&middot; 4 checks</span></span>
+    <span class="t">The referenced account is currently locked out and may not be logged on to</span>
+    <span class="m">Too many bad passwords reached the lockout threshold. The account is fine and the password may even be right now; the lock itself is what is blocking.</span>
+  </a>
+</li>
+<li data-product="Windows / AD" data-code="0xc0000072 0xc0000072" data-title="account disabled by an administrator" data-hay="0xc0000072 0xc0000072 windows / ad account disabled by an administrator the account exists and the credentials may be correct, but the account is disabled. nothing will authenticate until it is enabled. an offboarded user whose account was disabled but something still uses it a retired service account something still depends on a disabled account restored from a backup in the wrong state confirm the state on the account itself. get-aduser alex -properties enabled,description,lastlogondate | select enabled,description,lastlogondate before enabling, find what is still using it. the 4625 events around the failure name the source. enabling a disabled account to silence a ticket is how dormant accounts come back to life. ">
+  <a class="hit" href="e/ad-0xc0000072.html">
+    <span class="top"><span class="code">0xC0000072</span><span class="tag">Windows / AD</span><span class="tag">&middot; 2 checks</span></span>
+    <span class="t">Account disabled by an administrator</span>
+    <span class="m">The account exists and the credentials may be correct, but the account is disabled. Nothing will authenticate until it is enabled.</span>
+  </a>
+</li>
+<li data-product="Windows / AD" data-code="0xc0000193 0xc0000193" data-title="account expired" data-hay="0xc0000193 0xc0000193 windows / ad account expired the account&#39;s expiration date has passed. this is separate from the password expiring, and changing the password will not help. a contract or temporary account that reached its end date a provisioning script that set accountexpirationdate by mistake a renewal that was processed but never applied to the account read the expiration date. get-aduser alex -properties accountexpirationdate,accountexpires | select accountexpirationdate,accountexpires">
+  <a class="hit" href="e/ad-0xc0000193.html">
+    <span class="top"><span class="code">0xC0000193</span><span class="tag">Windows / AD</span><span class="tag">&middot; 1 checks</span></span>
+    <span class="t">Account expired</span>
+    <span class="m">The account's expiration date has passed. This is separate from the password expiring, and changing the password will not help.</span>
+  </a>
+</li>
+<li data-product="Windows / AD" data-code="0xc0000071 0xc0000071" data-title="password expired" data-hay="0xc0000071 0xc0000071 windows / ad password expired the password is older than the maximum password age. interactive logons get a change prompt; service and network logons cannot prompt, so they just fail. normal password age policy reached a service account whose password was never rotated a fine-grained password policy applying a shorter age to one group read the password age and the policy that applies to this account. get-aduser alex -properties passwordlastset,passwordneverexpires,msds-userpasswordexpirytimecomputed | select passwordlastset,passwordneverexpires,@{n=&#39;expires&#39;;e={[datetime]::fromfiletime($_.&#39;msds-userpasswordexpirytimecomputed&#39;)}} if it is a service account, find every place the password is stored before changing it. changing it first and searching after is how services go down. ">
+  <a class="hit" href="e/ad-0xc0000071.html">
+    <span class="top"><span class="code">0xC0000071</span><span class="tag">Windows / AD</span><span class="tag">&middot; 2 checks</span></span>
+    <span class="t">Password expired</span>
+    <span class="m">The password is older than the maximum password age. Interactive logons get a change prompt; service and network logons cannot prompt, so they just fail.</span>
+  </a>
+</li>
+<li data-product="Windows / AD" data-code="0xc0000224 0xc0000224" data-title="user must change password at next logon" data-hay="0xc0000224 0xc0000224 windows / ad user must change password at next logon the flag is set on the account. an interactive logon can honour it by prompting; a network, service or remote desktop logon cannot prompt, so it fails instead. the account was created with the flag set and the user has only ever logged on over the network an admin reset the password and ticked the box a provisioning workflow sets it by default confirm the flag is set. get-aduser alex -properties pwdlastset | select @{n=&#39;mustchange&#39;;e={$_.pwdlastset -eq 0}} ask how the user is connecting. if it is only through a published app or rdp, there is nowhere to change it. ">
+  <a class="hit" href="e/ad-0xc0000224.html">
+    <span class="top"><span class="code">0xC0000224</span><span class="tag">Windows / AD</span><span class="tag">&middot; 2 checks</span></span>
+    <span class="t">User must change password at next logon</span>
+    <span class="m">The flag is set on the account. An interactive logon can honour it by prompting; a network, service or Remote Desktop logon cannot prompt, so it fails instead.</span>
+  </a>
+</li>
+<li data-product="Windows / AD" data-code="0xc000006e 0xc000006e" data-title="account restriction" data-hay="0xc000006e 0xc000006e windows / ad account restriction the credentials were accepted but a restriction on the account blocks this particular logon. the sub status names the restriction. logon hours (sub status 0xc000006f) workstation restriction (sub status 0xc0000070) logon type not granted (sub status 0xc000015b) read the sub status and go to the specific entry: hours, workstation list, or logon right. ">
+  <a class="hit" href="e/ad-0xc000006e.html">
+    <span class="top"><span class="code">0xC000006E</span><span class="tag">Windows / AD</span><span class="tag">&middot; 1 checks</span></span>
+    <span class="t">Account restriction</span>
+    <span class="m">The credentials were accepted but a restriction on the account blocks this particular logon. The Sub Status names the restriction.</span>
+  </a>
+</li>
+<li data-product="Windows / AD" data-code="0xc000006f 0xc000006f" data-title="logon outside authorized hours" data-hay="0xc000006f 0xc000006f windows / ad logon outside authorized hours the account has logon hours set and this attempt fell outside them. shift change or overtime that the account&#39;s hours were never updated for logon hours set in the wrong time zone relative to the user a service or task running outside the account&#39;s permitted window read the logon hours on the account. get-aduser alex -properties logonhours | select logonhours confirm whether the account should have hours at all. most support and shift accounts should not. ">
+  <a class="hit" href="e/ad-0xc000006f.html">
+    <span class="top"><span class="code">0xC000006F</span><span class="tag">Windows / AD</span><span class="tag">&middot; 2 checks</span></span>
+    <span class="t">Logon outside authorized hours</span>
+    <span class="m">The account has logon hours set and this attempt fell outside them.</span>
+  </a>
+</li>
+<li data-product="Windows / AD" data-code="0xc0000070 0xc0000070" data-title="logon from an unauthorized workstation" data-hay="0xc0000070 0xc0000070 windows / ad logon from an unauthorized workstation the account has a log on to list and the computer being used is not on it. the user moved to a new machine and the list was never updated a replacement laptop with a different computer name the list was set as a control and is now blocking legitimate work read the workstation list and compare it with the computer name in the event. get-aduser alex -properties userworkstations | select userworkstations">
+  <a class="hit" href="e/ad-0xc0000070.html">
+    <span class="top"><span class="code">0xC0000070</span><span class="tag">Windows / AD</span><span class="tag">&middot; 1 checks</span></span>
+    <span class="t">Logon from an unauthorized workstation</span>
+    <span class="m">The account has a Log On To list and the computer being used is not on it.</span>
+  </a>
+</li>
+<li data-product="Windows / AD" data-code="0xc000015b 0xc000015b" data-title="the user has not been granted the requested logon type at this machine" data-hay="0xc000015b 0xc000015b windows / ad the user has not been granted the requested logon type at this machine the account is valid and the password is right, but a user right on the target machine does not allow this kind of logon. for remote desktop the right is allow log on through remote desktop services. the user is not in the group granted the logon right on that machine a deny log on right applies to the user or a group they are in, and deny wins a group policy change moved the right to a different group read the effective user rights on the target machine, not the policy object. gpresult /h %temp%\rsop.html :: then check local security policy, user rights assignment check for a deny right first. deny overrides allow, so an allow fix will not take effect until it is removed. this is the one people miss, and it makes the fix look broken. ">
+  <a class="hit" href="e/ad-0xc000015b.html">
+    <span class="top"><span class="code">0xC000015B</span><span class="tag">Windows / AD</span><span class="tag">&middot; 2 checks</span></span>
+    <span class="t">The user has not been granted the requested logon type at this machine</span>
+    <span class="m">The account is valid and the password is right, but a user right on the target machine does not allow this kind of logon. For Remote Desktop the right is Allow log on through Remote Desktop Services.</span>
+  </a>
+</li>
+<li data-product="Windows / AD" data-code="0xc0000413 0xc0000413" data-title="the machine is protected by an authentication firewall" data-hay="0xc0000413 0xc0000413 windows / ad the machine is protected by an authentication firewall a trust with selective authentication is in place, and this account does not have allowed to authenticate on the target computer object. selective authentication on a cross-forest trust, with the permission never granted the permission was granted on the wrong object a migration moved the account and the permission did not follow check the allowed to authenticate permission on the computer object in the trusting domain. confirm the trust really uses selective authentication before you go further. get-adtrust -filter * | select name,direction,selectiveauthentication">
+  <a class="hit" href="e/ad-0xc0000413.html">
+    <span class="top"><span class="code">0xC0000413</span><span class="tag">Windows / AD</span><span class="tag">&middot; 2 checks</span></span>
+    <span class="t">The machine is protected by an authentication firewall</span>
+    <span class="m">A trust with selective authentication is in place, and this account does not have Allowed to authenticate on the target computer object.</span>
+  </a>
+</li>
+<li data-product="Windows / AD" data-code="0xc000005e 0xc000005e" data-title="there are currently no logon servers available to service the logon request" data-hay="0xc000005e 0xc000005e windows / ad there are currently no logon servers available to service the logon request the computer could not find or reach a domain controller. this is an availability problem, not a credentials problem, and it often hits every user on one machine at once. dns pointing at a server that is not a domain controller a domain controller outage or a site with no reachable dc vpn or network path down between the client and its site netlogon not running on the client ask the client which dc it can see. nltest /dsgetdc:corp.local check the dns servers the client is using and what they resolve the domain to. get-dnsclientserveraddress -addressfamily ipv4 | select interfacealias,serveraddresses resolve-dnsname corp.local -type srv check netlogon on the client. get-service netlogon confirm whether one user or every user on the machine is affected. one user points at the account; every user points at the machine or the network. ">
+  <a class="hit" href="e/ad-0xc000005e.html">
+    <span class="top"><span class="code">0xC000005E</span><span class="tag">Windows / AD</span><span class="tag">&middot; 4 checks</span></span>
+    <span class="t">There are currently no logon servers available to service the logon request</span>
+    <span class="m">The computer could not find or reach a domain controller. This is an availability problem, not a credentials problem, and it often hits every user on one machine at once.</span>
+  </a>
+</li>
+<li data-product="Windows / AD" data-code="0xc0000192 0xc0000192" data-title="an attempt was made to logon, but the netlogon service was not started" data-hay="0xc0000192 0xc0000192 windows / ad an attempt was made to logon, but the netlogon service was not started netlogon is stopped or disabled on the machine, so domain logons cannot be processed at all. netlogon stopped, or was set to disabled by a hardening baseline or a script a third-party service dependency failing and taking netlogon with it a restored or cloned machine with services in the wrong start state read the service state and its start type. get-service netlogon | select name,status,starttype check why it stopped, not just that it stopped. get-winevent -logname system -maxevents 100 | where-object { $_.message -like &quot;*netlogon*&quot; }">
+  <a class="hit" href="e/ad-0xc0000192.html">
+    <span class="top"><span class="code">0xC0000192</span><span class="tag">Windows / AD</span><span class="tag">&middot; 2 checks</span></span>
+    <span class="t">An attempt was made to logon, but the Netlogon service was not started</span>
+    <span class="m">Netlogon is stopped or disabled on the machine, so domain logons cannot be processed at all.</span>
+  </a>
+</li>
+<li data-product="Windows / AD" data-code="0xc0000133 0xc0000133" data-title="clocks between the client and the domain controller are out of sync" data-hay="0xc0000133 0xc0000133 windows / ad clocks between the client and the domain controller are out of sync kerberos tolerates only a small clock difference, five minutes by default. past that, authentication fails before the password is even considered. the client is not syncing from the domain hierarchy a virtual machine restored from a snapshot with an old clock a dual-boot machine with the hardware clock in the wrong time zone a dc whose own time source is broken read the client&#39;s time source and current offset. w32tm /query /source w32tm /query /status force a resync and read the result. w32tm /resync /force if the resync fails, check that the domain hierarchy is reachable and the dc&#39;s own source is sane. w32tm /monitor">
+  <a class="hit" href="e/ad-0xc0000133.html">
+    <span class="top"><span class="code">0xC0000133</span><span class="tag">Windows / AD</span><span class="tag">&middot; 3 checks</span></span>
+    <span class="t">Clocks between the client and the domain controller are out of sync</span>
+    <span class="m">Kerberos tolerates only a small clock difference, five minutes by default. Past that, authentication fails before the password is even considered.</span>
+  </a>
+</li>
+<li data-product="Windows / AD" data-code="0xc000018c 0xc000018c" data-title="the trust between the primary domain and the trusted domain failed" data-hay="0xc000018c 0xc000018c windows / ad the trust between the primary domain and the trusted domain failed a domain trust is broken or unreachable, so accounts from the trusted domain cannot be authenticated in this one. the trust was removed or recreated on one side only network or firewall blocking the trust path between domains a trust password that is out of sync verify the trust from a domain controller in the trusting domain. nltest /sc_verify:fabrikam.com check whether it affects everyone from that domain or one account. one account points at the account, everyone points at the trust. ">
+  <a class="hit" href="e/ad-0xc000018c.html">
+    <span class="top"><span class="code">0xC000018C</span><span class="tag">Windows / AD</span><span class="tag">&middot; 2 checks</span></span>
+    <span class="t">The trust between the primary domain and the trusted domain failed</span>
+    <span class="m">A domain trust is broken or unreachable, so accounts from the trusted domain cannot be authenticated in this one.</span>
+  </a>
+</li>
+<li data-product="Windows / AD" data-code="0xc000018d 0xc000018d" data-title="the trust relationship between this workstation and the primary domain failed" data-hay="0xc000018d 0xc000018d windows / ad the trust relationship between this workstation and the primary domain failed the computer&#39;s own password no longer matches its computer account in active directory. the user is not the problem; the machine cannot prove who it is. a virtual machine restored from an old snapshot or backup two machines with the same computer name on the domain the computer account was deleted, reset or reused a clone deployed without sysprep test the secure channel. test-computersecurechannel -verbose check the system log for netlogon event 3210 at the time it started. get-winevent -logname system -maxevents 100 | where-object { $_.id -in 3210,5719 } look for a duplicate computer name before repairing. repairing while a duplicate exists just breaks it again within days. ">
+  <a class="hit" href="e/ad-0xc000018d.html">
+    <span class="top"><span class="code">0xC000018D</span><span class="tag">Windows / AD</span><span class="tag">&middot; 3 checks</span></span>
+    <span class="t">The trust relationship between this workstation and the primary domain failed</span>
+    <span class="m">The computer's own password no longer matches its computer account in Active Directory. The user is not the problem; the machine cannot prove who it is.</span>
+  </a>
+</li>
+<li data-product="Windows / AD" data-code="0xc0000371 0xc0000371" data-title="the local account store does not contain secret material for the account" data-hay="0xc0000371 0xc0000371 windows / ad the local account store does not contain secret material for the account seen in event 4776 on a domain controller. the dc was asked to validate an account whose secret material it does not hold, which usually means the name resolved to the wrong account or the wrong domain. a name collision between a local account and a domain account the account was recently migrated and its secret did not move an authentication request sent to the wrong domain read the error code and source workstation from 4776 and confirm which account and which domain the request names. get-winevent -filterhashtable @{logname=&#39;security&#39;; id=4776} -maxevents 20 | format-list timecreated,message">
+  <a class="hit" href="e/ad-0xc0000371.html">
+    <span class="top"><span class="code">0xC0000371</span><span class="tag">Windows / AD</span><span class="tag">&middot; 1 checks</span></span>
+    <span class="t">The local account store does not contain secret material for the account</span>
+    <span class="m">Seen in event 4776 on a domain controller. The DC was asked to validate an account whose secret material it does not hold, which usually means the name resolved to the wrong account or the wrong domain.</span>
+  </a>
+</li>
+<li data-product="Windows / AD" data-code="0x18 kerberos 0x18" data-title="event 4771, kerberos pre-authentication failed, failure code 0x18" data-hay="0x18 kerberos 0x18 windows / ad event 4771, kerberos pre-authentication failed, failure code 0x18 the kerberos password is wrong. this is the kerberos equivalent of 0xc000006a and it counts toward lockout exactly the same way. wrong password at the keyboard a stale credential on a device or service the account name is right but the realm or domain is wrong read the client address in 4771. that is the machine or device the attempt came from, and it is the field that finds the stale credential. get-winevent -filterhashtable @{logname=&#39;security&#39;; id=4771} -maxevents 20 | format-list timecreated,message clear the ticket cache on the client before retesting, so you are not testing an old ticket. klist purge">
+  <a class="hit" href="e/ad-kerberos-0x18.html">
+    <span class="top"><span class="code">Kerberos 0x18</span><span class="tag">Windows / AD</span><span class="tag">&middot; 2 checks</span></span>
+    <span class="t">Event 4771, Kerberos pre-authentication failed, failure code 0x18</span>
+    <span class="m">The Kerberos password is wrong. This is the Kerberos equivalent of 0xC000006A and it counts toward lockout exactly the same way.</span>
+  </a>
+</li>
+<li data-product="Windows / AD" data-code="event 4625 event 4625" data-title="an account failed to log on" data-hay="event 4625 event 4625 windows / ad an account failed to log on the event that records a failed logon on the computer where the attempt happened. it is the starting point for almost every authentication ticket, and it is only useful if you read four fields. recorded on the workstation, member server or dc where the attempt was made, not where the account lives read status, sub status, failure reason, logon type, caller process name, workstation name and source network address. those seven fields answer almost every case. get-winevent -filterhashtable @{logname=&#39;security&#39;; id=4625} -maxevents 10 | format-list timecreated,message if status is 0xc000006d, the sub status is the real reason. look it up here. 0xc000006d is a wrapper, not a diagnosis. read the logon type next. 2 or 7 is someone at the keyboard, 3 is a network client, 4 or 5 is a task or service, 10 is rdp. it tells you where to look for the source. ">
+  <a class="hit" href="e/ad-event-4625.html">
+    <span class="top"><span class="code">Event 4625</span><span class="tag">Windows / AD</span><span class="tag">&middot; 3 checks</span></span>
+    <span class="t">An account failed to log on</span>
+    <span class="m">The event that records a failed logon on the computer where the attempt happened. It is the starting point for almost every authentication ticket, and it is only useful if you read four fields.</span>
+  </a>
+</li>
+<li data-product="Windows / AD" data-code="event 4740 event 4740" data-title="a user account was locked out" data-hay="event 4740 event 4740 windows / ad a user account was locked out records the moment the account locked. it is the only reliable way to find which computer caused the lockout, because the account itself does not record it. too many bad passwords reached the threshold, from any source read 4740 on the pdc emulator first. it sees the lockout even when another dc handled the bad attempts. $pdc = (get-addomain).pdcemulator get-winevent -computername $pdc -filterhashtable @{logname=&#39;security&#39;; id=4740} -maxevents 20 | format-list timecreated,message in the event xml, the caller computer name is stored in the targetdomainname field. read it from the xml, not from the rendered message. the rendered text often omits it. go to that computer and read the 4625 events for the account to find the process or service. ">
+  <a class="hit" href="e/ad-event-4740.html">
+    <span class="top"><span class="code">Event 4740</span><span class="tag">Windows / AD</span><span class="tag">&middot; 3 checks</span></span>
+    <span class="t">A user account was locked out</span>
+    <span class="m">Records the moment the account locked. It is the only reliable way to find which computer caused the lockout, because the account itself does not record it.</span>
+  </a>
+</li>
+  </ul>
+  <div class="empty" id="empty" hidden>
+    <strong>No entry for that yet</strong>
+    Try just the number, for example <code>1030</code> or <code>0xC0000234</code>. If the code is genuinely missing, that is worth knowing.
+  </div>
+</main>
+<footer class="pg">
+  <div class="wrap">
+    <p>Checks are a working order for a first-line engineer, not a vendor document. Every entry links to the vendor source it is built from.</p>
+    <p>Code meanings verified against Citrix and Microsoft documentation on 25 December 2026. No account, no tracking, no cookies.</p>
+  </div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

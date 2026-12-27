@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0xC000018D: The trust relationship between this workstation and the primary domain failed</title>
+<meta name="description" content="The computer&#39;s own password no longer matches its computer account in Active Directory. The user is not the problem; the machine cannot prove who it is.">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="0xC000018D: The trust relationship between this workstation and the primary domain failed">
+<meta property="og:description" content="The computer&#39;s own password no longer matches its computer account in Active Directory. The user is not the problem; the machine cannot prove who it is.">
+<meta property="og:type" content="article">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b6b5f'/%3E%3Cpath d='M19.5 7 12.5 25' stroke='white' stroke-width='3.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"0xC000018D: The trust relationship between this workstation and the primary domain failed","about":"Windows / AD","dateModified":"2026-12-25","isPartOf":{"@type":"WebSite","name":"First Line"}}</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="mark">/</span>First Line<span class="dim">&nbsp;error lookup</span></a>
+    <span class="head-note">40 codes · checked 25 December 2026</span>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="crumbs"><a href="../index.html">&larr; All codes</a></nav>
+  <article class="sheet">
+    <header>
+      <div class="top"><span class="code">0xC000018D</span><span class="tag">Windows / AD</span><span class="tag">&middot; 3 checks</span></div>
+      <h1>The trust relationship between this workstation and the primary domain failed</h1>
+    </header>
+    <section class="blk">
+      <h2 class="lbl">What it means</h2>
+      <p class="lede">The computer's own password no longer matches its computer account in Active Directory. The user is not the problem; the machine cannot prove who it is.</p>
+    </section>
+    <section class="blk"><h2 class="lbl">Likely causes</h2><ul class="causes"><li>A virtual machine restored from an old snapshot or backup</li><li>Two machines with the same computer name on the domain</li><li>The computer account was deleted, reset or reused</li><li>A clone deployed without sysprep</li></ul></section>
+    <section class="blk">
+      <h2 class="lbl">Check in this order</h2>
+      <ol class="steps">
+<li>
+    <p class="step-do">Test the secure channel.</p>
+    <div class="cmdwrap"><div class="cmdbar"><span>PowerShell</span></div><pre class="cmd"><code>Test-ComputerSecureChannel -Verbose</code></pre></div>
+    
+  </li>
+<li>
+    <p class="step-do">Check the System log for Netlogon event 3210 at the time it started.</p>
+    <div class="cmdwrap"><div class="cmdbar"><span>PowerShell</span></div><pre class="cmd"><code>Get-WinEvent -LogName System -MaxEvents 100 | Where-Object { $_.Id -in 3210,5719 }</code></pre></div>
+    
+  </li>
+<li>
+    <p class="step-do">Look for a duplicate computer name before repairing.</p>
+    
+    <p class="why">Repairing while a duplicate exists just breaks it again within days.</p>
+  </li>
+      </ol>
+    </section>
+    <section class="blk">
+      <h2 class="lbl">The fix</h2>
+      <div class="fix"><p>Repair the channel from an account with rights to the computer object, then reboot.</p></div>
+    </section>
+    <section class="blk">
+      <h2 class="lbl">Source</h2>
+      <p class="src"><a href="https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4625" target="_blank" rel="noopener">Microsoft, event 4625 status codes</a> &middot; checked 25 December 2026</p>
+    </section>
+    <section class="blk">
+      <h2 class="lbl">Next</h2>
+      <div class="related">
+        <a href="ad-0xc000005e.html">0xC000005E &middot; There are currently no logon servers available to se...</a>
+        <a href="ad-0xc0000192.html">0xC0000192 &middot; An attempt was made to logon, but the Netlogon servi...</a>
+        <a href="ad-0xc0000133.html">0xC0000133 &middot; Clocks between the client and the domain controller ...</a>
+      </div>
+    </section>
+  </article>
+</main>
+<footer class="pg">
+  <div class="wrap">
+    <p>Checks are a working order for a first-line engineer, not a vendor document. Every entry links to the vendor source it is built from.</p>
+    <p>Code meanings verified against Citrix and Microsoft documentation on 25 December 2026. No account, no tracking, no cookies.</p>
+  </div>
+</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

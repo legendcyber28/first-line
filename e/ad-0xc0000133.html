@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0xC0000133: Clocks between the client and the domain controller are out of sync</title>
+<meta name="description" content="Kerberos tolerates only a small clock difference, five minutes by default. Past that, authentication fails before the password is even considered.">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="0xC0000133: Clocks between the client and the domain controller are out of sync">
+<meta property="og:description" content="Kerberos tolerates only a small clock difference, five minutes by default. Past that, authentication fails before the password is even considered.">
+<meta property="og:type" content="article">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b6b5f'/%3E%3Cpath d='M19.5 7 12.5 25' stroke='white' stroke-width='3.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"0xC0000133: Clocks between the client and the domain controller are out of sync","about":"Windows / AD","dateModified":"2026-12-25","isPartOf":{"@type":"WebSite","name":"First Line"}}</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="mark">/</span>First Line<span class="dim">&nbsp;error lookup</span></a>
+    <span class="head-note">40 codes · checked 25 December 2026</span>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="crumbs"><a href="../index.html">&larr; All codes</a></nav>
+  <article class="sheet">
+    <header>
+      <div class="top"><span class="code">0xC0000133</span><span class="tag">Windows / AD</span><span class="tag">&middot; 3 checks</span></div>
+      <h1>Clocks between the client and the domain controller are out of sync</h1>
+    </header>
+    <section class="blk">
+      <h2 class="lbl">What it means</h2>
+      <p class="lede">Kerberos tolerates only a small clock difference, five minutes by default. Past that, authentication fails before the password is even considered.</p>
+    </section>
+    <section class="blk"><h2 class="lbl">Likely causes</h2><ul class="causes"><li>The client is not syncing from the domain hierarchy</li><li>A virtual machine restored from a snapshot with an old clock</li><li>A dual-boot machine with the hardware clock in the wrong time zone</li><li>A DC whose own time source is broken</li></ul></section>
+    <section class="blk">
+      <h2 class="lbl">Check in this order</h2>
+      <ol class="steps">
+<li>
+    <p class="step-do">Read the client's time source and current offset.</p>
+    <div class="cmdwrap"><div class="cmdbar"><span>Command prompt</span></div><pre class="cmd"><code>w32tm /query /source
+w32tm /query /status</code></pre></div>
+    
+  </li>
+<li>
+    <p class="step-do">Force a resync and read the result.</p>
+    <div class="cmdwrap"><div class="cmdbar"><span>Command prompt</span></div><pre class="cmd"><code>w32tm /resync /force</code></pre></div>
+    
+  </li>
+<li>
+    <p class="step-do">If the resync fails, check that the domain hierarchy is reachable and the DC's own source is sane.</p>
+    <div class="cmdwrap"><div class="cmdbar"><span>Command prompt</span></div><pre class="cmd"><code>w32tm /monitor</code></pre></div>
+    
+  </li>
+      </ol>
+    </section>
+    <section class="blk">
+      <h2 class="lbl">The fix</h2>
+      <div class="fix"><p>Get the client syncing from the domain, then confirm the offset is under a minute. On virtual machines, disable host time sync in favour of domain time.</p></div>
+    </section>
+    <section class="blk">
+      <h2 class="lbl">Source</h2>
+      <p class="src"><a href="https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4625" target="_blank" rel="noopener">Microsoft, event 4625 status codes</a> &middot; checked 25 December 2026</p>
+    </section>
+    <section class="blk">
+      <h2 class="lbl">Next</h2>
+      <div class="related">
+        <a href="ad-0xc000015b.html">0xC000015B &middot; The user has not been granted the requested logon ty...</a>
+        <a href="ad-0xc0000413.html">0xC0000413 &middot; The machine is protected by an authentication firewa...</a>
+        <a href="ad-0xc000005e.html">0xC000005E &middot; There are currently no logon servers available to se...</a>
+      </div>
+    </section>
+  </article>
+</main>
+<footer class="pg">
+  <div class="wrap">
+    <p>Checks are a working order for a first-line engineer, not a vendor document. Every entry links to the vendor source it is built from.</p>
+    <p>Code meanings verified against Citrix and Microsoft documentation on 25 December 2026. No account, no tracking, no cookies.</p>
+  </div>
+</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

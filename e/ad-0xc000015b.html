@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0xC000015B: The user has not been granted the requested logon type at this machine</title>
+<meta name="description" content="The account is valid and the password is right, but a user right on the target machine does not allow this kind of logon. For Remote Desktop the right is Allow log on through Remote Desktop Services.">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="0xC000015B: The user has not been granted the requested logon type at this machine">
+<meta property="og:description" content="The account is valid and the password is right, but a user right on the target machine does not allow this kind of logon. For Remote Desktop the right is Allow log on through Remote Desktop Services.">
+<meta property="og:type" content="article">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b6b5f'/%3E%3Cpath d='M19.5 7 12.5 25' stroke='white' stroke-width='3.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"0xC000015B: The user has not been granted the requested logon type at this machine","about":"Windows / AD","dateModified":"2026-12-25","isPartOf":{"@type":"WebSite","name":"First Line"}}</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="mark">/</span>First Line<span class="dim">&nbsp;error lookup</span></a>
+    <span class="head-note">40 codes · checked 25 December 2026</span>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="crumbs"><a href="../index.html">&larr; All codes</a></nav>
+  <article class="sheet">
+    <header>
+      <div class="top"><span class="code">0xC000015B</span><span class="tag">Windows / AD</span><span class="tag">&middot; 2 checks</span></div>
+      <h1>The user has not been granted the requested logon type at this machine</h1>
+    </header>
+    <section class="blk">
+      <h2 class="lbl">What it means</h2>
+      <p class="lede">The account is valid and the password is right, but a user right on the target machine does not allow this kind of logon. For Remote Desktop the right is Allow log on through Remote Desktop Services.</p>
+    </section>
+    <section class="blk"><h2 class="lbl">Likely causes</h2><ul class="causes"><li>The user is not in the group granted the logon right on that machine</li><li>A Deny log on right applies to the user or a group they are in, and deny wins</li><li>A Group Policy change moved the right to a different group</li></ul></section>
+    <section class="blk">
+      <h2 class="lbl">Check in this order</h2>
+      <ol class="steps">
+<li>
+    <p class="step-do">Read the effective user rights on the target machine, not the policy object.</p>
+    <div class="cmdwrap"><div class="cmdbar"><span>Command prompt</span></div><pre class="cmd"><code>gpresult /h %TEMP%\rsop.html
+:: then check Local Security Policy, User Rights Assignment</code></pre></div>
+    
+  </li>
+<li>
+    <p class="step-do">Check for a Deny right first. Deny overrides Allow, so an allow fix will not take effect until it is removed.</p>
+    
+    <p class="why">This is the one people miss, and it makes the fix look broken.</p>
+  </li>
+      </ol>
+    </section>
+    <section class="blk">
+      <h2 class="lbl">The fix</h2>
+      <div class="fix"><p>Grant the logon right through the group that should hold it, and remove any conflicting deny right.</p></div>
+    </section>
+    <section class="blk">
+      <h2 class="lbl">Source</h2>
+      <p class="src"><a href="https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4625" target="_blank" rel="noopener">Microsoft, event 4625 status codes</a> &middot; checked 25 December 2026</p>
+    </section>
+    <section class="blk">
+      <h2 class="lbl">Next</h2>
+      <div class="related">
+        <a href="ad-0xc0000224.html">0xC0000224 &middot; User must change password at next logon</a>
+        <a href="ad-0xc000006e.html">0xC000006E &middot; Account restriction</a>
+        <a href="ad-0xc000006f.html">0xC000006F &middot; Logon outside authorized hours</a>
+      </div>
+    </section>
+  </article>
+</main>
+<footer class="pg">
+  <div class="wrap">
+    <p>Checks are a working order for a first-line engineer, not a vendor document. Every entry links to the vendor source it is built from.</p>
+    <p>Code meanings verified against Citrix and Microsoft documentation on 25 December 2026. No account, no tracking, no cookies.</p>
+  </div>
+</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

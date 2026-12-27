@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0xC000005E: There are currently no logon servers available to service the logon request</title>
+<meta name="description" content="The computer could not find or reach a domain controller. This is an availability problem, not a credentials problem, and it often hits every user on one machine at once.">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="0xC000005E: There are currently no logon servers available to service the logon request">
+<meta property="og:description" content="The computer could not find or reach a domain controller. This is an availability problem, not a credentials problem, and it often hits every user on one machine at once.">
+<meta property="og:type" content="article">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b6b5f'/%3E%3Cpath d='M19.5 7 12.5 25' stroke='white' stroke-width='3.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"0xC000005E: There are currently no logon servers available to service the logon request","about":"Windows / AD","dateModified":"2026-12-25","isPartOf":{"@type":"WebSite","name":"First Line"}}</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="mark">/</span>First Line<span class="dim">&nbsp;error lookup</span></a>
+    <span class="head-note">40 codes · checked 25 December 2026</span>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="crumbs"><a href="../index.html">&larr; All codes</a></nav>
+  <article class="sheet">
+    <header>
+      <div class="top"><span class="code">0xC000005E</span><span class="tag">Windows / AD</span><span class="tag">&middot; 4 checks</span></div>
+      <h1>There are currently no logon servers available to service the logon request</h1>
+    </header>
+    <section class="blk">
+      <h2 class="lbl">What it means</h2>
+      <p class="lede">The computer could not find or reach a domain controller. This is an availability problem, not a credentials problem, and it often hits every user on one machine at once.</p>
+    </section>
+    <section class="blk"><h2 class="lbl">Likely causes</h2><ul class="causes"><li>DNS pointing at a server that is not a domain controller</li><li>A domain controller outage or a site with no reachable DC</li><li>VPN or network path down between the client and its site</li><li>Netlogon not running on the client</li></ul></section>
+    <section class="blk">
+      <h2 class="lbl">Check in this order</h2>
+      <ol class="steps">
+<li>
+    <p class="step-do">Ask the client which DC it can see.</p>
+    <div class="cmdwrap"><div class="cmdbar"><span>Command prompt</span></div><pre class="cmd"><code>nltest /dsgetdc:corp.local</code></pre></div>
+    
+  </li>
+<li>
+    <p class="step-do">Check the DNS servers the client is using and what they resolve the domain to.</p>
+    <div class="cmdwrap"><div class="cmdbar"><span>PowerShell</span></div><pre class="cmd"><code>Get-DnsClientServerAddress -AddressFamily IPv4 | Select InterfaceAlias,ServerAddresses
+Resolve-DnsName corp.local -Type SRV</code></pre></div>
+    
+  </li>
+<li>
+    <p class="step-do">Check Netlogon on the client.</p>
+    <div class="cmdwrap"><div class="cmdbar"><span>PowerShell</span></div><pre class="cmd"><code>Get-Service Netlogon</code></pre></div>
+    
+  </li>
+<li>
+    <p class="step-do">Confirm whether one user or every user on the machine is affected.</p>
+    
+    <p class="why">One user points at the account; every user points at the machine or the network.</p>
+  </li>
+      </ol>
+    </section>
+    <section class="blk">
+      <h2 class="lbl">The fix</h2>
+      <div class="fix"><p>Restore the path to a domain controller: correct DNS, restore network, or start Netlogon. Cached credentials may let the user work in the meantime, but fix the cause.</p></div>
+    </section>
+    <section class="blk">
+      <h2 class="lbl">Source</h2>
+      <p class="src"><a href="https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4625" target="_blank" rel="noopener">Microsoft, event 4625 status codes</a> &middot; checked 25 December 2026</p>
+    </section>
+    <section class="blk">
+      <h2 class="lbl">Next</h2>
+      <div class="related">
+        <a href="ad-0xc000006f.html">0xC000006F &middot; Logon outside authorized hours</a>
+        <a href="ad-0xc0000070.html">0xC0000070 &middot; Logon from an unauthorized workstation</a>
+        <a href="ad-0xc000015b.html">0xC000015B &middot; The user has not been granted the requested logon ty...</a>
+      </div>
+    </section>
+  </article>
+</main>
+<footer class="pg">
+  <div class="wrap">
+    <p>Checks are a working order for a first-line engineer, not a vendor document. Every entry links to the vendor source it is built from.</p>
+    <p>Code meanings verified against Citrix and Microsoft documentation on 25 December 2026. No account, no tracking, no cookies.</p>
+  </div>
+</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

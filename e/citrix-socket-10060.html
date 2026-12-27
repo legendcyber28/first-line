@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Socket Error 10060: There is no Citrix XenApp server configured on the specified address (Socket Error 10060)</title>
+<meta name="description" content="The TCP connection timed out. Nothing answered on that address and port within the timeout, which points at routing, firewall or a dead listener rather than at credentials.">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="Socket Error 10060: There is no Citrix XenApp server configured on the specified address (Socket Error 10060)">
+<meta property="og:description" content="The TCP connection timed out. Nothing answered on that address and port within the timeout, which points at routing, firewall or a dead listener rather than at credentials.">
+<meta property="og:type" content="article">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b6b5f'/%3E%3Cpath d='M19.5 7 12.5 25' stroke='white' stroke-width='3.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Socket Error 10060: There is no Citrix XenApp server configured on the specified address (Socket Error 10060)","about":"Citrix","dateModified":"2026-12-25","isPartOf":{"@type":"WebSite","name":"First Line"}}</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="mark">/</span>First Line<span class="dim">&nbsp;error lookup</span></a>
+    <span class="head-note">40 codes · checked 25 December 2026</span>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="crumbs"><a href="../index.html">&larr; All codes</a></nav>
+  <article class="sheet">
+    <header>
+      <div class="top"><span class="code">Socket Error 10060</span><span class="tag">Citrix</span><span class="tag">&middot; 4 checks</span></div>
+      <h1>There is no Citrix XenApp server configured on the specified address (Socket Error 10060)</h1>
+    </header>
+    <section class="blk">
+      <h2 class="lbl">What it means</h2>
+      <p class="lede">The TCP connection timed out. Nothing answered on that address and port within the timeout, which points at routing, firewall or a dead listener rather than at credentials.</p>
+    </section>
+    <section class="blk"><h2 class="lbl">Likely causes</h2><ul class="causes"><li>Firewall blocking 1494 or 2598 on the path</li><li>The VDA or gateway service is not listening, or the machine is off</li><li>Wrong address in the ICA file, or DNS resolving to a stale record</li><li>Network address translation not in place for the gateway</li></ul></section>
+    <section class="blk">
+      <h2 class="lbl">Check in this order</h2>
+      <ol class="steps">
+<li>
+    <p class="step-do">Test the port from the same network segment as the user.</p>
+    <div class="cmdwrap"><div class="cmdbar"><span>PowerShell</span></div><pre class="cmd"><code>Test-NetConnection vda01.corp.local -Port 1494</code></pre></div>
+    
+  </li>
+<li>
+    <p class="step-do">Confirm the name resolves to the address you expect.</p>
+    <div class="cmdwrap"><div class="cmdbar"><span>PowerShell</span></div><pre class="cmd"><code>Resolve-DnsName vda01.corp.local</code></pre></div>
+    
+  </li>
+<li>
+    <p class="step-do">Check the listener on the target itself.</p>
+    <div class="cmdwrap"><div class="cmdbar"><span>PowerShell</span></div><pre class="cmd"><code>Get-NetTCPConnection -LocalPort 1494,2598 -State Listen</code></pre></div>
+    
+  </li>
+<li>
+    <p class="step-do">Read the address out of the ICA file, to be sure you are testing the machine the client is actually being sent to.</p>
+    
+    
+  </li>
+      </ol>
+    </section>
+    <section class="blk">
+      <h2 class="lbl">The fix</h2>
+      <div class="fix"><p>Open the path or bring the listener back. A timeout is almost never a Citrix configuration fault on the client side.</p></div>
+    </section>
+    <section class="blk">
+      <h2 class="lbl">Source</h2>
+      <p class="src"><a href="https://support.citrix.com/external/article/CTX691223/citrix-virtual-apps-and-desktops-session.html" target="_blank" rel="noopener">Citrix CTX236975</a> &middot; checked 25 December 2026</p>
+    </section>
+    <section class="blk">
+      <h2 class="lbl">Next</h2>
+      <div class="related">
+        <a href="citrix-ssl-60.html">SSL Error 60 &middot; A self-signed certificate was received at zero depth</a>
+        <a href="citrix-socket-10057.html">Socket Error 10057 &middot; Socket is not connected (Socket Error 10057)</a>
+        <a href="citrix-1110.html">Unknown client error 1110 &middot; The connection to &quot;AppName&quot; failed with status (Unkn...</a>
+      </div>
+    </section>
+  </article>
+</main>
+<footer class="pg">
+  <div class="wrap">
+    <p>Checks are a working order for a first-line engineer, not a vendor document. Every entry links to the vendor source it is built from.</p>
+    <p>Code meanings verified against Citrix and Microsoft documentation on 25 December 2026. No account, no tracking, no cookies.</p>
+  </div>
+</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

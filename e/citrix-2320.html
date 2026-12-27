@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Error 2320: Cannot start apps. Please run Reset Citrix Workspace to resolve a lockdown conflict for LegacyLocalUserNameAndPassword</title>
+<meta name="description" content="The client is enforcing a lockdown profile that asks for a credential value the installed client version will not supply. The conflict is between policy and client version, not between the user and their password.">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="Error 2320: Cannot start apps. Please run Reset Citrix Workspace to resolve a lockdown conflict for LegacyLocalUserNameAndPassword">
+<meta property="og:description" content="The client is enforcing a lockdown profile that asks for a credential value the installed client version will not supply. The conflict is between policy and client version, not between the user and their password.">
+<meta property="og:type" content="article">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b6b5f'/%3E%3Cpath d='M19.5 7 12.5 25' stroke='white' stroke-width='3.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Error 2320: Cannot start apps. Please run Reset Citrix Workspace to resolve a lockdown conflict for LegacyLocalUserNameAndPassword","about":"Citrix","dateModified":"2026-12-25","isPartOf":{"@type":"WebSite","name":"First Line"}}</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="mark">/</span>First Line<span class="dim">&nbsp;error lookup</span></a>
+    <span class="head-note">40 codes · checked 25 December 2026</span>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="crumbs"><a href="../index.html">&larr; All codes</a></nav>
+  <article class="sheet">
+    <header>
+      <div class="top"><span class="code">Error 2320</span><span class="tag">Citrix</span><span class="tag">&middot; 3 checks</span></div>
+      <h1>Cannot start apps. Please run Reset Citrix Workspace to resolve a lockdown conflict for LegacyLocalUserNameAndPassword</h1>
+    </header>
+    <section class="blk">
+      <h2 class="lbl">What it means</h2>
+      <p class="lede">The client is enforcing a lockdown profile that asks for a credential value the installed client version will not supply. The conflict is between policy and client version, not between the user and their password.</p>
+    </section>
+    <section class="blk"><h2 class="lbl">Likely causes</h2><ul class="causes"><li>A lockdown profile enabling LegacyLocalUserNameAndPassword left over from an older Receiver build</li><li>A Group Policy lockdown profile applied to a client version that no longer reads that value</li><li>Two conflicting Citrix policies landing on the same machine, often in multi-site environments</li></ul></section>
+    <section class="blk">
+      <h2 class="lbl">Check in this order</h2>
+      <ol class="steps">
+<li>
+    <p class="step-do">Check which Citrix policies are actually applied to the machine, rather than which ones should be.</p>
+    <div class="cmdwrap"><div class="cmdbar"><span>Command prompt</span></div><pre class="cmd"><code>gpresult /h %TEMP%\rsop.html</code></pre></div>
+    
+  </li>
+<li>
+    <p class="step-do">Look for the lockdown value under the policy hive.</p>
+    <div class="cmdwrap"><div class="cmdbar"><span>Command prompt</span></div><pre class="cmd"><code>reg query &quot;HKLM\SOFTWARE\Policies\Citrix\ICA Client\Engine\Lockdown Profiles\All Regions&quot; /s</code></pre></div>
+    
+  </li>
+<li>
+    <p class="step-do">Try the client's own reset first, from the tray icon: Troubleshooting, then Reset App Data.</p>
+    
+    <p class="why">Resetting is quick and rules the local profile out before you touch policy.</p>
+  </li>
+      </ol>
+    </section>
+    <section class="blk">
+      <h2 class="lbl">The fix</h2>
+      <div class="fix"><p>Disable the lockdown profile that sets LegacyLocalUserNameAndPassword, or set EnableLockdown to 0 under HKLM\SOFTWARE\Policies\Citrix\ICA Client\Engine\Lockdown Profiles\All Regions and have the user reconnect. In multi-site environments, also remove the Configure trusted server configuration policy, which can lock an account across sites.</p></div>
+    </section>
+    <section class="blk">
+      <h2 class="lbl">Source</h2>
+      <p class="src"><a href="https://support.citrix.com/external/article/CTX279961/error-2320-cannot-start-apps-please-ru.html" target="_blank" rel="noopener">Citrix CTX279961, CTX239580</a> &middot; checked 25 December 2026</p>
+    </section>
+    <section class="blk">
+      <h2 class="lbl">Next</h2>
+      <div class="related">
+        <a href="citrix-2312.html">Error 2312 &middot; The Citrix online plug-in received a corrupt ICA fil...</a>
+        <a href="citrix-ssl-61.html">SSL Error 61 &middot; You have not chosen to trust &quot;Certificate Authority&quot;...</a>
+        <a href="citrix-ssl-70.html">SSL Error 70 &middot; The server certificate has expired</a>
+      </div>
+    </section>
+  </article>
+</main>
+<footer class="pg">
+  <div class="wrap">
+    <p>Checks are a working order for a first-line engineer, not a vendor document. Every entry links to the vendor source it is built from.</p>
+    <p>Code meanings verified against Citrix and Microsoft documentation on 25 December 2026. No account, no tracking, no cookies.</p>
+  </div>
+</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

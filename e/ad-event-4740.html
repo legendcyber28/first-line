@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Event 4740: A user account was locked out</title>
+<meta name="description" content="Records the moment the account locked. It is the only reliable way to find which computer caused the lockout, because the account itself does not record it.">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="Event 4740: A user account was locked out">
+<meta property="og:description" content="Records the moment the account locked. It is the only reliable way to find which computer caused the lockout, because the account itself does not record it.">
+<meta property="og:type" content="article">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b6b5f'/%3E%3Cpath d='M19.5 7 12.5 25' stroke='white' stroke-width='3.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Event 4740: A user account was locked out","about":"Windows / AD","dateModified":"2026-12-25","isPartOf":{"@type":"WebSite","name":"First Line"}}</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="mark">/</span>First Line<span class="dim">&nbsp;error lookup</span></a>
+    <span class="head-note">40 codes · checked 25 December 2026</span>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="crumbs"><a href="../index.html">&larr; All codes</a></nav>
+  <article class="sheet">
+    <header>
+      <div class="top"><span class="code">Event 4740</span><span class="tag">Windows / AD</span><span class="tag">&middot; 3 checks</span></div>
+      <h1>A user account was locked out</h1>
+    </header>
+    <section class="blk">
+      <h2 class="lbl">What it means</h2>
+      <p class="lede">Records the moment the account locked. It is the only reliable way to find which computer caused the lockout, because the account itself does not record it.</p>
+    </section>
+    <section class="blk"><h2 class="lbl">Likely causes</h2><ul class="causes"><li>Too many bad passwords reached the threshold, from any source</li></ul></section>
+    <section class="blk">
+      <h2 class="lbl">Check in this order</h2>
+      <ol class="steps">
+<li>
+    <p class="step-do">Read 4740 on the PDC emulator first. It sees the lockout even when another DC handled the bad attempts.</p>
+    <div class="cmdwrap"><div class="cmdbar"><span>PowerShell</span></div><pre class="cmd"><code>$pdc = (Get-ADDomain).PDCEmulator
+Get-WinEvent -ComputerName $pdc -FilterHashtable @{LogName='Security'; Id=4740} -MaxEvents 20 | Format-List TimeCreated,Message</code></pre></div>
+    
+  </li>
+<li>
+    <p class="step-do">In the event XML, the Caller Computer Name is stored in the TargetDomainName field. Read it from the XML, not from the rendered message.</p>
+    
+    <p class="why">The rendered text often omits it.</p>
+  </li>
+<li>
+    <p class="step-do">Go to that computer and read the 4625 events for the account to find the process or service.</p>
+    
+    
+  </li>
+      </ol>
+    </section>
+    <section class="blk">
+      <h2 class="lbl">The fix</h2>
+      <div class="fix"><p>Fix the source, then unlock. Verify no new 4740 across a full cycle before closing the ticket.</p></div>
+    </section>
+    <section class="blk">
+      <h2 class="lbl">Source</h2>
+      <p class="src"><a href="https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4740" target="_blank" rel="noopener">Microsoft, event 4740</a> &middot; checked 25 December 2026</p>
+    </section>
+    <section class="blk">
+      <h2 class="lbl">Next</h2>
+      <div class="related">
+        <a href="ad-0xc000018d.html">0xC000018D &middot; The trust relationship between this workstation and ...</a>
+        <a href="ad-0xc0000371.html">0xC0000371 &middot; The local account store does not contain secret mate...</a>
+        <a href="ad-kerberos-0x18.html">Kerberos 0x18 &middot; Event 4771, Kerberos pre-authentication failed, fail...</a>
+      </div>
+    </section>
+  </article>
+</main>
+<footer class="pg">
+  <div class="wrap">
+    <p>Checks are a working order for a first-line engineer, not a vendor document. Every entry links to the vendor source it is built from.</p>
+    <p>Code meanings verified against Citrix and Microsoft documentation on 25 December 2026. No account, no tracking, no cookies.</p>
+  </div>
+</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

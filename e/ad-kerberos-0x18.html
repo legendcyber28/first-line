@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kerberos 0x18: Event 4771, Kerberos pre-authentication failed, failure code 0x18</title>
+<meta name="description" content="The Kerberos password is wrong. This is the Kerberos equivalent of 0xC000006A and it counts toward lockout exactly the same way.">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="Kerberos 0x18: Event 4771, Kerberos pre-authentication failed, failure code 0x18">
+<meta property="og:description" content="The Kerberos password is wrong. This is the Kerberos equivalent of 0xC000006A and it counts toward lockout exactly the same way.">
+<meta property="og:type" content="article">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b6b5f'/%3E%3Cpath d='M19.5 7 12.5 25' stroke='white' stroke-width='3.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Kerberos 0x18: Event 4771, Kerberos pre-authentication failed, failure code 0x18","about":"Windows / AD","dateModified":"2026-12-25","isPartOf":{"@type":"WebSite","name":"First Line"}}</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="mark">/</span>First Line<span class="dim">&nbsp;error lookup</span></a>
+    <span class="head-note">40 codes · checked 25 December 2026</span>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="crumbs"><a href="../index.html">&larr; All codes</a></nav>
+  <article class="sheet">
+    <header>
+      <div class="top"><span class="code">Kerberos 0x18</span><span class="tag">Windows / AD</span><span class="tag">&middot; 2 checks</span></div>
+      <h1>Event 4771, Kerberos pre-authentication failed, failure code 0x18</h1>
+    </header>
+    <section class="blk">
+      <h2 class="lbl">What it means</h2>
+      <p class="lede">The Kerberos password is wrong. This is the Kerberos equivalent of 0xC000006A and it counts toward lockout exactly the same way.</p>
+    </section>
+    <section class="blk"><h2 class="lbl">Likely causes</h2><ul class="causes"><li>Wrong password at the keyboard</li><li>A stale credential on a device or service</li><li>The account name is right but the realm or domain is wrong</li></ul></section>
+    <section class="blk">
+      <h2 class="lbl">Check in this order</h2>
+      <ol class="steps">
+<li>
+    <p class="step-do">Read the Client Address in 4771. That is the machine or device the attempt came from, and it is the field that finds the stale credential.</p>
+    <div class="cmdwrap"><div class="cmdbar"><span>PowerShell</span></div><pre class="cmd"><code>Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4771} -MaxEvents 20 | Format-List TimeCreated,Message</code></pre></div>
+    
+  </li>
+<li>
+    <p class="step-do">Clear the ticket cache on the client before retesting, so you are not testing an old ticket.</p>
+    <div class="cmdwrap"><div class="cmdbar"><span>Command prompt</span></div><pre class="cmd"><code>klist purge</code></pre></div>
+    
+  </li>
+      </ol>
+    </section>
+    <section class="blk">
+      <h2 class="lbl">The fix</h2>
+      <div class="fix"><p>Fix the stored credential on the device named in Client Address, then unlock if needed.</p></div>
+    </section>
+    <section class="blk">
+      <h2 class="lbl">Source</h2>
+      <p class="src"><a href="https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4771" target="_blank" rel="noopener">Microsoft, event 4771</a> &middot; checked 25 December 2026</p>
+    </section>
+    <section class="blk">
+      <h2 class="lbl">Next</h2>
+      <div class="related">
+        <a href="ad-0xc0000133.html">0xC0000133 &middot; Clocks between the client and the domain controller ...</a>
+        <a href="ad-0xc000018c.html">0xC000018C &middot; The trust between the primary domain and the trusted...</a>
+        <a href="ad-0xc000018d.html">0xC000018D &middot; The trust relationship between this workstation and ...</a>
+      </div>
+    </section>
+  </article>
+</main>
+<footer class="pg">
+  <div class="wrap">
+    <p>Checks are a working order for a first-line engineer, not a vendor document. Every entry links to the vendor source it is built from.</p>
+    <p>Code meanings verified against Citrix and Microsoft documentation on 25 December 2026. No account, no tracking, no cookies.</p>
+  </div>
+</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSL Error 60: A self-signed certificate was received at zero depth</title>
+<meta name="description" content="The certificate the server presented is self-signed and nothing above it vouches for it. The endpoint has no way to trust it unless you put that certificate in its store.">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="SSL Error 60: A self-signed certificate was received at zero depth">
+<meta property="og:description" content="The certificate the server presented is self-signed and nothing above it vouches for it. The endpoint has no way to trust it unless you put that certificate in its store.">
+<meta property="og:type" content="article">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b6b5f'/%3E%3Cpath d='M19.5 7 12.5 25' stroke='white' stroke-width='3.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"SSL Error 60: A self-signed certificate was received at zero depth","about":"Citrix","dateModified":"2026-12-25","isPartOf":{"@type":"WebSite","name":"First Line"}}</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="mark">/</span>First Line<span class="dim">&nbsp;error lookup</span></a>
+    <span class="head-note">40 codes · checked 25 December 2026</span>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="crumbs"><a href="../index.html">&larr; All codes</a></nav>
+  <article class="sheet">
+    <header>
+      <div class="top"><span class="code">SSL Error 60</span><span class="tag">Citrix</span><span class="tag">&middot; 2 checks</span></div>
+      <h1>A self-signed certificate was received at zero depth</h1>
+    </header>
+    <section class="blk">
+      <h2 class="lbl">What it means</h2>
+      <p class="lede">The certificate the server presented is self-signed and nothing above it vouches for it. The endpoint has no way to trust it unless you put that certificate in its store.</p>
+    </section>
+    <section class="blk"><h2 class="lbl">Likely causes</h2><ul class="causes"><li>The gateway is still using its factory self-signed certificate</li><li>A lab or pilot environment that was never given a real certificate</li><li>A proxy replacing the certificate with its own</li></ul></section>
+    <section class="blk">
+      <h2 class="lbl">Check in this order</h2>
+      <ol class="steps">
+<li>
+    <p class="step-do">Confirm the issuer and subject are the same name. That is what self-signed means in one look.</p>
+    <div class="cmdwrap"><div class="cmdbar"><span>Terminal</span></div><pre class="cmd"><code>openssl s_client -connect gateway.company.com:443 -showcerts 2&gt;$null | Select-String &quot;subject=|issuer=&quot;</code></pre></div>
+    
+  </li>
+<li>
+    <p class="step-do">Check whether this is a production gateway at all. A self-signed certificate on production is the finding, not the symptom.</p>
+    
+    
+  </li>
+      </ol>
+    </section>
+    <section class="blk">
+      <h2 class="lbl">The fix</h2>
+      <div class="fix"><p>Issue a certificate from a CA the endpoints already trust and bind it to the gateway. Do not distribute the self-signed certificate as the long-term answer.</p></div>
+    </section>
+    <section class="blk">
+      <h2 class="lbl">Source</h2>
+      <p class="src"><a href="https://support.citrix.com/external/article/CTX113309/citrix-client-ssl-error-codes.html" target="_blank" rel="noopener">Citrix CTX113309 client SSL error codes</a> &middot; checked 25 December 2026</p>
+    </section>
+    <section class="blk">
+      <h2 class="lbl">Next</h2>
+      <div class="related">
+        <a href="citrix-ssl-20.html">SSL Error 20 &middot; The data received is not a complete packet</a>
+        <a href="citrix-socket-10060.html">Socket Error 10060 &middot; There is no Citrix XenApp server configured on the s...</a>
+        <a href="citrix-socket-10057.html">Socket Error 10057 &middot; Socket is not connected (Socket Error 10057)</a>
+      </div>
+    </section>
+  </article>
+</main>
+<footer class="pg">
+  <div class="wrap">
+    <p>Checks are a working order for a first-line engineer, not a vendor document. Every entry links to the vendor source it is built from.</p>
+    <p>Code meanings verified against Citrix and Microsoft documentation on 25 December 2026. No account, no tracking, no cookies.</p>
+  </div>
+</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

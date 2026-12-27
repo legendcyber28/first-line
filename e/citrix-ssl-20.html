@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSL Error 20: The data received is not a complete packet</title>
+<meta name="description" content="A TLS record arrived incomplete. This is a transport problem, not a trust problem, and it is often the first sign of an MTU or middlebox issue.">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="SSL Error 20: The data received is not a complete packet">
+<meta property="og:description" content="A TLS record arrived incomplete. This is a transport problem, not a trust problem, and it is often the first sign of an MTU or middlebox issue.">
+<meta property="og:type" content="article">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b6b5f'/%3E%3Cpath d='M19.5 7 12.5 25' stroke='white' stroke-width='3.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"SSL Error 20: The data received is not a complete packet","about":"Citrix","dateModified":"2026-12-25","isPartOf":{"@type":"WebSite","name":"First Line"}}</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="mark">/</span>First Line<span class="dim">&nbsp;error lookup</span></a>
+    <span class="head-note">40 codes · checked 25 December 2026</span>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="crumbs"><a href="../index.html">&larr; All codes</a></nav>
+  <article class="sheet">
+    <header>
+      <div class="top"><span class="code">SSL Error 20</span><span class="tag">Citrix</span><span class="tag">&middot; 3 checks</span></div>
+      <h1>The data received is not a complete packet</h1>
+    </header>
+    <section class="blk">
+      <h2 class="lbl">What it means</h2>
+      <p class="lede">A TLS record arrived incomplete. This is a transport problem, not a trust problem, and it is often the first sign of an MTU or middlebox issue.</p>
+    </section>
+    <section class="blk"><h2 class="lbl">Likely causes</h2><ul class="causes"><li>MTU or fragmentation problems on a VPN or mobile link</li><li>A firewall or proxy dropping or truncating large TLS records</li><li>Unstable Wi-Fi or a captive portal intercepting the connection</li></ul></section>
+    <section class="blk">
+      <h2 class="lbl">Check in this order</h2>
+      <ol class="steps">
+<li>
+    <p class="step-do">Test the same user on a different network, ideally wired or a different provider.</p>
+    
+    <p class="why">If it works elsewhere, stop looking at the gateway.</p>
+  </li>
+<li>
+    <p class="step-do">Check the path MTU and look for fragmentation black holes.</p>
+    <div class="cmdwrap"><div class="cmdbar"><span>Command prompt</span></div><pre class="cmd"><code>ping gateway.company.com -f -l 1472</code></pre></div>
+    
+  </li>
+<li>
+    <p class="step-do">Look for a captive portal: open any HTTPS site and confirm the certificate is the real one.</p>
+    
+    
+  </li>
+      </ol>
+    </section>
+    <section class="blk">
+      <h2 class="lbl">The fix</h2>
+      <div class="fix"><p>Fix the path: lower the MTU on the VPN profile, or get the middlebox to stop truncating. There is nothing to change on the Citrix client.</p></div>
+    </section>
+    <section class="blk">
+      <h2 class="lbl">Source</h2>
+      <p class="src"><a href="https://support.citrix.com/external/article/CTX113309/citrix-client-ssl-error-codes.html" target="_blank" rel="noopener">Citrix CTX113309 client SSL error codes</a> &middot; checked 25 December 2026</p>
+    </section>
+    <section class="blk">
+      <h2 class="lbl">Next</h2>
+      <div class="related">
+        <a href="citrix-ssl-31.html">SSL Error 31 &middot; The connection failed with status (Unknown client er...</a>
+        <a href="citrix-ssl-60.html">SSL Error 60 &middot; A self-signed certificate was received at zero depth</a>
+        <a href="citrix-socket-10060.html">Socket Error 10060 &middot; There is no Citrix XenApp server configured on the s...</a>
+      </div>
+    </section>
+  </article>
+</main>
+<footer class="pg">
+  <div class="wrap">
+    <p>Checks are a working order for a first-line engineer, not a vendor document. Every entry links to the vendor source it is built from.</p>
+    <p>Code meanings verified against Citrix and Microsoft documentation on 25 December 2026. No account, no tracking, no cookies.</p>
+  </div>
+</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

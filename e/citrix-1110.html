@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unknown client error 1110: The connection to &quot;AppName&quot; failed with status (Unknown client error 1110)</title>
+<meta name="description" content="The client could not complete the connection to the VDA. It is reported as unknown because the specific reason was lost between the gateway and the client, so the gateway and VDA logs hold the real answer.">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="Unknown client error 1110: The connection to &quot;AppName&quot; failed with status (Unknown client error 1110)">
+<meta property="og:description" content="The client could not complete the connection to the VDA. It is reported as unknown because the specific reason was lost between the gateway and the client, so the gateway and VDA logs hold the real answer.">
+<meta property="og:type" content="article">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b6b5f'/%3E%3Cpath d='M19.5 7 12.5 25' stroke='white' stroke-width='3.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Unknown client error 1110: The connection to \"AppName\" failed with status (Unknown client error 1110)","about":"Citrix","dateModified":"2026-12-25","isPartOf":{"@type":"WebSite","name":"First Line"}}</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="mark">/</span>First Line<span class="dim">&nbsp;error lookup</span></a>
+    <span class="head-note">40 codes · checked 25 December 2026</span>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="crumbs"><a href="../index.html">&larr; All codes</a></nav>
+  <article class="sheet">
+    <header>
+      <div class="top"><span class="code">Unknown client error 1110</span><span class="tag">Citrix</span><span class="tag">&middot; 4 checks</span></div>
+      <h1>The connection to &quot;AppName&quot; failed with status (Unknown client error 1110)</h1>
+    </header>
+    <section class="blk">
+      <h2 class="lbl">What it means</h2>
+      <p class="lede">The client could not complete the connection to the VDA. It is reported as unknown because the specific reason was lost between the gateway and the client, so the gateway and VDA logs hold the real answer.</p>
+    </section>
+    <section class="blk"><h2 class="lbl">Likely causes</h2><ul class="causes"><li>VDA not registered with a Delivery Controller, so no machine can be brokered</li><li>Gateway to VDA path broken on 1494 or 2598</li><li>The VDA is in maintenance mode or has no available sessions</li><li>A certificate problem between gateway and VDA on a TLS-enabled VDA</li></ul></section>
+    <section class="blk">
+      <h2 class="lbl">Check in this order</h2>
+      <ol class="steps">
+<li>
+    <p class="step-do">Check the VDA's registration state on the Controller before anything else.</p>
+    <div class="cmdwrap"><div class="cmdbar"><span>PowerShell</span></div><pre class="cmd"><code>Get-BrokerMachine -MachineName vda01 | Select MachineName,RegistrationState,InMaintenanceMode,CurrentSessionCount</code></pre></div>
+    
+  </li>
+<li>
+    <p class="step-do">Read the VDA's own event log for the launch window.</p>
+    <div class="cmdwrap"><div class="cmdbar"><span>PowerShell</span></div><pre class="cmd"><code>Get-WinEvent -LogName Application -MaxEvents 50 | Where-Object { $_.ProviderName -like &quot;Citrix*&quot; }</code></pre></div>
+    
+  </li>
+<li>
+    <p class="step-do">Test the ICA ports from the gateway to the VDA.</p>
+    <div class="cmdwrap"><div class="cmdbar"><span>PowerShell</span></div><pre class="cmd"><code>Test-NetConnection vda01.corp.local -Port 1494</code></pre></div>
+    
+  </li>
+<li>
+    <p class="step-do">Confirm the user's session count. A host at its session limit answers with a failure that looks like this.</p>
+    
+    
+  </li>
+      </ol>
+    </section>
+    <section class="blk">
+      <h2 class="lbl">The fix</h2>
+      <div class="fix"><p>Fix registration or capacity on the VDA side. The client has nothing to configure.</p></div>
+    </section>
+    <section class="blk">
+      <h2 class="lbl">Source</h2>
+      <p class="src"><a href="https://support.citrix.com/external/article/CTX565139/cant-connect-to-desktop-with-an-error-un.html" target="_blank" rel="noopener">Citrix CTX565139, CTX564355</a> &middot; checked 25 December 2026</p>
+    </section>
+    <section class="blk">
+      <h2 class="lbl">Next</h2>
+      <div class="related">
+        <a href="citrix-socket-10057.html">Socket Error 10057 &middot; Socket is not connected (Socket Error 10057)</a>
+        <a href="citrix-ssl-not-accepting.html">SSL server not accepting &middot; The Citrix SSL server you have selected is not accep...</a>
+        <a href="citrix-cannot-start-app.html">Cannot Start App &middot; Cannot Start App, or Cannot start Desktop</a>
+      </div>
+    </section>
+  </article>
+</main>
+<footer class="pg">
+  <div class="wrap">
+    <p>Checks are a working order for a first-line engineer, not a vendor document. Every entry links to the vendor source it is built from.</p>
+    <p>Code meanings verified against Citrix and Microsoft documentation on 25 December 2026. No account, no tracking, no cookies.</p>
+  </div>
+</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

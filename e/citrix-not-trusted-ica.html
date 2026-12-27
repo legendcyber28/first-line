@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Server not trusted for ICA: The server is not trusted for ICA connections, or Unable to launch your application after an upgrade</title>
+<meta name="description" content="Client Selective Trust settings were reset by a client upgrade, so the client now refuses to talk to a server it used to accept. It appears right after a Receiver or Workspace app upgrade.">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="Server not trusted for ICA: The server is not trusted for ICA connections, or Unable to launch your application after an upgrade">
+<meta property="og:description" content="Client Selective Trust settings were reset by a client upgrade, so the client now refuses to talk to a server it used to accept. It appears right after a Receiver or Workspace app upgrade.">
+<meta property="og:type" content="article">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b6b5f'/%3E%3Cpath d='M19.5 7 12.5 25' stroke='white' stroke-width='3.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Server not trusted for ICA: The server is not trusted for ICA connections, or Unable to launch your application after an upgrade","about":"Citrix","dateModified":"2026-12-25","isPartOf":{"@type":"WebSite","name":"First Line"}}</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="mark">/</span>First Line<span class="dim">&nbsp;error lookup</span></a>
+    <span class="head-note">40 codes · checked 25 December 2026</span>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="crumbs"><a href="../index.html">&larr; All codes</a></nav>
+  <article class="sheet">
+    <header>
+      <div class="top"><span class="code">Server not trusted for ICA</span><span class="tag">Citrix</span><span class="tag">&middot; 3 checks</span></div>
+      <h1>The server is not trusted for ICA connections, or Unable to launch your application after an upgrade</h1>
+    </header>
+    <section class="blk">
+      <h2 class="lbl">What it means</h2>
+      <p class="lede">Client Selective Trust settings were reset by a client upgrade, so the client now refuses to talk to a server it used to accept. It appears right after a Receiver or Workspace app upgrade.</p>
+    </section>
+    <section class="blk"><h2 class="lbl">Likely causes</h2><ul class="causes"><li>The client upgrade deleted HKLM\SOFTWARE\Citrix\ICA Client while the policy hive under HKLM\SOFTWARE\Policies\Citrix\ICA Client kept the old trust settings</li><li>Client Selective Trust applied by Group Policy with a zone the server no longer falls into</li><li>An internet zone change moving the gateway out of the trusted zone</li></ul></section>
+    <section class="blk">
+      <h2 class="lbl">Check in this order</h2>
+      <ol class="steps">
+<li>
+    <p class="step-do">Reapply policy first. This fixes most cases and takes seconds.</p>
+    <div class="cmdwrap"><div class="cmdbar"><span>Command prompt</span></div><pre class="cmd"><code>gpupdate /force</code></pre></div>
+    
+  </li>
+<li>
+    <p class="step-do">Read the effective trust settings the client is using.</p>
+    <div class="cmdwrap"><div class="cmdbar"><span>Command prompt</span></div><pre class="cmd"><code>reg query &quot;HKLM\SOFTWARE\Citrix\ICA Client\Engine\Configuration\Region Identification\Trusted Region\Evidence&quot; /s</code></pre></div>
+    
+  </li>
+<li>
+    <p class="step-do">Check the Internet Explorer zone the gateway URL now falls into, since Client Selective Trust reads it.</p>
+    
+    
+  </li>
+      </ol>
+    </section>
+    <section class="blk">
+      <h2 class="lbl">The fix</h2>
+      <div class="fix"><p>Reapply the policy, or correct the InternetExplorerZone value under the Trusted Region Evidence key so it matches the zone the gateway is actually in.</p></div>
+    </section>
+    <section class="blk">
+      <h2 class="lbl">Source</h2>
+      <p class="src"><a href="https://support.citrix.com/s/article/CTX125355-connections-fail-after-upgrading-online-plugin?language=en_US" target="_blank" rel="noopener">Citrix CTX125355</a> &middot; checked 25 December 2026</p>
+    </section>
+    <section class="blk">
+      <h2 class="lbl">Next</h2>
+      <div class="related">
+        <a href="citrix-resource-unavailable.html">Resource unavailable &middot; The resource is unavailable currently. Try again lat...</a>
+        <a href="citrix-html5-websocket.html">WebSocket failed &middot; Cannot create a secure connection in this browser, o...</a>
+        <a href="citrix-cannot-add-account.html">Cannot add account &middot; Cannot add account, or your account cannot be added ...</a>
+      </div>
+    </section>
+  </article>
+</main>
+<footer class="pg">
+  <div class="wrap">
+    <p>Checks are a working order for a first-line engineer, not a vendor document. Every entry links to the vendor source it is built from.</p>
+    <p>Code meanings verified against Citrix and Microsoft documentation on 25 December 2026. No account, no tracking, no cookies.</p>
+  </div>
+</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

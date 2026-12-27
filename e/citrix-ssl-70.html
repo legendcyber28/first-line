@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSL Error 70: The server certificate has expired</title>
+<meta name="description" content="The certificate presented by the gateway is past its expiry date. Everything else can be correct and the launch still fails.">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="SSL Error 70: The server certificate has expired">
+<meta property="og:description" content="The certificate presented by the gateway is past its expiry date. Everything else can be correct and the launch still fails.">
+<meta property="og:type" content="article">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b6b5f'/%3E%3Cpath d='M19.5 7 12.5 25' stroke='white' stroke-width='3.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"SSL Error 70: The server certificate has expired","about":"Citrix","dateModified":"2026-12-25","isPartOf":{"@type":"WebSite","name":"First Line"}}</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="mark">/</span>First Line<span class="dim">&nbsp;error lookup</span></a>
+    <span class="head-note">40 codes · checked 25 December 2026</span>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="crumbs"><a href="../index.html">&larr; All codes</a></nav>
+  <article class="sheet">
+    <header>
+      <div class="top"><span class="code">SSL Error 70</span><span class="tag">Citrix</span><span class="tag">&middot; 3 checks</span></div>
+      <h1>The server certificate has expired</h1>
+    </header>
+    <section class="blk">
+      <h2 class="lbl">What it means</h2>
+      <p class="lede">The certificate presented by the gateway is past its expiry date. Everything else can be correct and the launch still fails.</p>
+    </section>
+    <section class="blk"><h2 class="lbl">Likely causes</h2><ul class="causes"><li>The gateway certificate expired and nobody renewed it</li><li>The endpoint's clock is wrong, so a valid certificate looks expired</li><li>A load balancer is still serving an old certificate on one node</li></ul></section>
+    <section class="blk">
+      <h2 class="lbl">Check in this order</h2>
+      <ol class="steps">
+<li>
+    <p class="step-do">Read the expiry date straight from the server, not from a spreadsheet.</p>
+    <div class="cmdwrap"><div class="cmdbar"><span>Terminal</span></div><pre class="cmd"><code>openssl s_client -connect gateway.company.com:443 -servername gateway.company.com 2&gt;$null | Select-String &quot;notAfter&quot;</code></pre></div>
+    
+  </li>
+<li>
+    <p class="step-do">Check the endpoint clock against a known time source.</p>
+    <div class="cmdwrap"><div class="cmdbar"><span>Command prompt</span></div><pre class="cmd"><code>w32tm /query /source
+w32tm /stripchart /computer:time.windows.com /samples:1</code></pre></div>
+    
+  </li>
+<li>
+    <p class="step-do">If there are several gateway nodes, check each one. One stale node produces failures that look random.</p>
+    
+    
+  </li>
+      </ol>
+    </section>
+    <section class="blk">
+      <h2 class="lbl">The fix</h2>
+      <div class="fix"><p>Renew and rebind the certificate on every node, then confirm the new expiry from outside the network.</p></div>
+    </section>
+    <section class="blk">
+      <h2 class="lbl">Source</h2>
+      <p class="src"><a href="https://support.citrix.com/external/article/CTX113309/citrix-client-ssl-error-codes.html" target="_blank" rel="noopener">Citrix CTX113309 client SSL error codes</a> &middot; checked 25 December 2026</p>
+    </section>
+    <section class="blk">
+      <h2 class="lbl">Next</h2>
+      <div class="related">
+        <a href="citrix-ssl-61.html">SSL Error 61 &middot; You have not chosen to trust &quot;Certificate Authority&quot;...</a>
+        <a href="citrix-ssl-51.html">SSL Error 51 &middot; A certificate revoked alert was received</a>
+        <a href="citrix-ssl-31.html">SSL Error 31 &middot; The connection failed with status (Unknown client er...</a>
+      </div>
+    </section>
+  </article>
+</main>
+<footer class="pg">
+  <div class="wrap">
+    <p>Checks are a working order for a first-line engineer, not a vendor document. Every entry links to the vendor source it is built from.</p>
+    <p>Code meanings verified against Citrix and Microsoft documentation on 25 December 2026. No account, no tracking, no cookies.</p>
+  </div>
+</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>
